@@ -1,0 +1,125 @@
+# POTTERY GLAZING CHEMISTRY OLOG - Layer 1: Categorical Structure
+
+metadata:
+  domain_name: pottery_glazing
+  olog_type: material_quality
+  version: "1.0"
+  expert_domain: ceramics_chemistry
+  created: 2024-12-08
+  description: "Pottery glaze chemistry with temperatures, fluxes, colorants, effects"
+
+types:
+  temperatures:
+    members:
+      - low_fire: "Cone 06-04 (1828-1945°F) - earthenware"
+      - mid_fire: "Cone 4-6 (2167-2232°F) - stoneware"
+      - high_fire: "Cone 8-10 (2280-2381°F) - stoneware, porcelain"
+      - raku: "Rapid fire/cool (1800°F) - reduction atmosphere"
+  
+  fluxes:
+    description: "Chemicals that lower melting point, create glass"
+    members:
+      - sodium: "Na2O - fluid, glossy, can craze"
+      - potassium: "K2O - smooth, less crazing"
+      - calcium: "CaO - matte, stiff, durable"
+      - magnesium: "MgO - opacity, crystallization"
+      - barium: "BaO - matte, satin, toxic"
+      - boron: "B2O3 - lowers melt temp, reduces crazing"
+  
+  colorants:
+    description: "Metal oxides creating color"
+    members:
+      - iron_oxide: "Fe2O3 - browns, rust, saturated reds (in reduction)"
+      - cobalt_oxide: "CoO - blues (very powerful)"
+      - copper_oxide: "CuO - greens (oxidation), reds (reduction)"
+      - manganese_oxide: "MnO2 - purples, browns"
+      - chrome_oxide: "Cr2O3 - greens (stable)"
+      - rutile: "TiO2 - tans, breaking effects"
+  
+  effects:
+    description: "Visual surface qualities"
+    members:
+      - glossy: "Smooth, reflective (high flux ratio)"
+      - matte: "Non-reflective (high alumina, low flux)"
+      - satin: "Semi-gloss (balanced)"
+      - crystalline: "Visible crystal growth (zinc, titanium)"
+      - crawling: "Glaze pulls apart revealing clay body"
+      - crackle: "Crazing as decorative effect"
+  
+  surfaces:
+    description: "Tactile and visual texture"
+    members:
+      - smooth_glass: "Perfect gloss surface"
+      - orange_peel: "Slight texture (underfired or high surface tension)"
+      - sugary: "Crystalline shimmer"
+      - dry_matte: "Porous feel (underfired or high alumina)"
+      - metallic: "Lustrous, reflective (reduction, metal salts)"
+
+morphisms:
+  - name: temperature_to_melt
+    source: temperatures
+    target: fluxes
+    description: "Temperature determines which fluxes activate"
+    intentionality: "Low fire needs strong fluxes (sodium), high fire can use weak fluxes (calcium)"
+  
+  - name: flux_to_surface
+    source: fluxes
+    target: effects
+    description: "Flux type determines surface quality"
+    intentionality: "Sodium → glossy, Calcium → matte, Magnesium → satin/crystalline"
+  
+  - name: colorant_to_temperature
+    source: colorants
+    target: temperatures
+    description: "Colorants stable at specific temperature ranges"
+    intentionality: "Cobalt stable all temps, Copper volatile, Chrome burns out at high temp"
+  
+  - name: cooling_to_crystal
+    source: temperatures
+    target: effects
+    description: "Slow cooling allows crystal formation"
+    intentionality: "Zinc/titanium crystallizes during slow cool (hours at specific temp range)"
+
+constraints:
+  - name: eutectic_melting
+    type: chemical
+    description: "Flux combinations melt at lower temp than individual fluxes"
+  
+  - name: colorant_saturation
+    type: visual
+    description: "Above 5-8% colorant becomes opaque, muddy"
+  
+  - name: glaze_fit
+    type: physical
+    description: "Glaze expansion must match clay body to prevent crazing/shivering"
+
+intentionality:
+  chemical_transformation: |
+    Firing transforms raw chemicals into glass:
+    - Fluxes melt, create liquid glass
+    - Silica provides glass structure
+    - Alumina prevents running, adds stiffness
+    - Colorants dissolve into glass matrix
+    - Cooling determines crystal formation
+  
+  surface_as_color: |
+    Surface quality affects color perception:
+    - Glossy = saturated, intense color (reflects light)
+    - Matte = muted, diffuse color (absorbs light)
+    - Crystalline = complex, shifting color (refracts light)
+  
+  translation_to_visual: |
+    Temperatures → Process parameters (not direct visual)
+    Fluxes → Surface sheen (glossy/matte blend modes)
+    Colorants → Base RGB colors
+    Effects → Mask treatments + blend modes
+    Surfaces → Textural overlays
+
+composition_compatibility:
+  cocktail_aesthetics:
+    connecting_types: [colorants → colors, effects → textures]
+    intentionality: "Glaze surface effects + cocktail color theory"
+  
+  layering_visual_vocabulary:
+    connecting_types: [effects → blend_modes, surfaces → mask_treatments]
+    intentionality: "Glaze surfaces → layer parameters (glossy = normal, matte = multiply)"

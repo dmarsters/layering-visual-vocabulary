@@ -1,0 +1,139 @@
+# CROPPING VOCABULARY OLOG - Layer 1: Categorical Structure
+
+metadata:
+  domain_name: cropping_vocabulary
+  olog_type: spatial_organization
+  version: "1.0"
+  expert_domain: photography_editing
+  created: 2024-12-08
+  description: "Image cropping decisions with aspects, placements, breathing, edge treatments"
+
+types:
+  aspect_ratios:
+    description: "Shape of the frame"
+    members:
+      - square: "1:1 (Instagram, balanced)"
+      - landscape_3_2: "3:2 (35mm film, classic)"
+      - landscape_16_9: "16:9 (cinematic, widescreen)"
+      - portrait_2_3: "2:3 (vertical 35mm)"
+      - portrait_4_5: "4:5 (vertical Instagram)"
+      - panoramic: "2:1 or wider (sweeping vista)"
+      - golden_crop: "1:1.618 (phi ratio)"
+  
+  placements:
+    description: "Where subject sits in frame"
+    members:
+      - centered: "Subject at geometric center (formal, static)"
+      - rule_of_thirds: "Subject at 1/3 intersection (dynamic)"
+      - golden_spiral: "Subject at phi spiral focal point"
+      - diagonal: "Subject on diagonal line (energy)"
+      - edge_tension: "Subject near frame edge (tension)"
+      - negative_space: "Subject small in large empty space"
+  
+  breathing_modes:
+    description: "Space around subject"
+    members:
+      - tight_crop: "Minimal space, intimate (headshot)"
+      - moderate_breathing: "Balanced space (environmental portrait)"
+      - generous_breathing: "Subject has room (landscape subject)"
+      - suffocating: "Subject touches frame (intentional tension)"
+      - directional_breathing: "More space in look/motion direction"
+  
+  edge_treatments:
+    description: "What happens at frame boundary"
+    members:
+      - clean_separation: "Nothing touching edges"
+      - implied_continuation: "Elements cropped, suggest beyond frame"
+      - bleeding_elements: "Important elements cut by frame"
+      - vignette_fade: "Edges darkened/blurred"
+      - hard_boundary: "Sharp edge, no transition"
+  
+  compositional_intent:
+    description: "Why this crop"
+    members:
+      - isolate_subject: "Remove distractions"
+      - show_context: "Include environment"
+      - create_tension: "Uncomfortable framing"
+      - establish_rhythm: "Repeating elements"
+      - lead_eye: "Directional composition"
+
+morphisms:
+  - name: aspect_determines_placement
+    source: aspect_ratios
+    target: placements
+    description: "Frame shape constrains placement options"
+    intentionality: "Square encourages centered, Landscape enables rule of thirds"
+  
+  - name: placement_requires_breathing
+    source: placements
+    target: breathing_modes
+    description: "Subject position determines breathing space"
+    intentionality: "Edge placement needs directional breathing, Center can be tight"
+  
+  - name: breathing_affects_edge
+    source: breathing_modes
+    target: edge_treatments
+    description: "Breathing determines edge quality"
+    intentionality: "Tight crop → bleeding elements, Generous → clean separation"
+  
+  - name: intent_drives_all
+    source: compositional_intent
+    target: aspect_ratios
+    description: "Intent determines aspect, placement, breathing"
+    intentionality: "Isolate → tight square, Show context → landscape with breathing"
+
+constraints:
+  - name: look_room
+    type: perceptual
+    description: "Subject should have space in direction they're looking/moving"
+  
+  - name: headroom
+    type: compositional
+    description: "Portraits need space above head (not touching top edge)"
+  
+  - name: rule_of_thirds_power_points
+    type: aesthetic
+    description: "Intersections of thirds are strongest focal points"
+
+intentionality:
+  perceptual_psychology: |
+    Cropping controls attention:
+    - Tight crop → intimacy, focus
+    - Generous crop → context, breathing
+    - Edge tension → discomfort, energy
+    - Centered → formal, stable
+    - Off-center → dynamic, naturalistic
+  
+  reading_direction: |
+    Western viewers scan left-to-right:
+    - Subject on left side = entering frame
+    - Subject on right side = exiting frame
+    - Look space in scan direction feels natural
+    - Against scan direction creates tension
+  
+  frame_as_boundary: |
+    Edge treatment affects perception:
+    - Clean separation = complete, contained
+    - Implied continuation = world beyond frame
+    - Bleeding elements = cropped for emphasis
+    - Vignette = soft boundary, dreamlike
+  
+  translation_to_visual: |
+    Aspect ratios → Canvas dimensions
+    Placements → X,Y coordinates + offsets
+    Breathing modes → Margin sizes
+    Edge treatments → Mask treatments (hard/soft/gradient)
+    Intent → Composition strategy
+
+composition_compatibility:
+  grid_composition:
+    connecting_types: [aspect_ratios → ratios, placements → alignments]
+    intentionality: "Crop boundaries define grid structure"
+  
+  layering_visual_vocabulary:
+    connecting_types: [edge_treatments → mask_treatments, breathing_modes → opacity_ranges]
+    intentionality: "Crop edges become layer masks"
+  
+  heraldic_blazonry:
+    connecting_types: [aspect_ratios → field_shapes, placements → charge_placement]
+    intentionality: "Crop framing determines heraldic composition"

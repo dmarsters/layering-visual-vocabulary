@@ -1,0 +1,161 @@
+# LAYERING VISUAL VOCABULARY OLOG - Layer 1: Categorical Structure
+# Domain: Visual layering and compositing vocabulary
+# Expert: Compositor, designer, printmaker
+# Purpose: Universal layering system for all visual media
+
+metadata:
+  domain_name: layering_visual_vocabulary
+  olog_type: meta_compositional
+  version: "1.0"
+  expert_domain: visual_compositing
+  created: 2024-12-08
+  description: "Meta-domain for compositing all other visual domains"
+  note: "This olog is already implemented as layering_visual_vocabulary_server.py"
+
+# ============================================================================
+# TYPES
+# ============================================================================
+
+types:
+  opacity_ranges:
+    description: "Semantic opacity levels"
+    members:
+      - ghost_layer: "5-15% (subliminal context)"
+      - reference_layer: "25-40% (subordinate presence)"
+      - dialogue_layer: "50-60% (equal weight, oscillating)"
+      - dominant_layer: "70-85% (clear hierarchy)"
+      - opaque_layer: "90-100% (complete authority)"
+  
+  blend_modes:
+    description: "Visual integration operations"
+    members:
+      - multiply: "Darkening (recedes spatially)"
+      - screen: "Lightening (advances spatially)"
+      - overlay: "Texture (maintains plane)"
+      - difference: "Contrast (flattens depth)"
+      - normal: "Hierarchy (clear stacking)"
+      - color_burn: "Intense darkening"
+      - color_dodge: "Intense lightening"
+  
+  stack_positions:
+    description: "Vertical layer ordering (z-index)"
+    members:
+      - atmospheric: "z=0 (contextual, last perceived)"
+      - base: "z=1 (foundation)"
+      - mid: "z=2 (supporting)"
+      - top: "z=3 (primary, first perceived)"
+      - floating: "z=4 (meta-information, UI)"
+  
+  mask_treatments:
+    description: "Edge quality and reveal strategies"
+    members:
+      - hard_edge: "Sharp cutoff (discrete objects)"
+      - soft_feather: "Gradual transition (organic blend)"
+      - gradient_reveal: "Directional fade (spatial/temporal progression)"
+      - textural_mask: "Irregular organic (material quality)"
+      - data_driven: "Value threshold (information-based)"
+  
+  layer_relationships:
+    description: "Spatial/temporal connections between layers"
+    members:
+      - aligned: "Layers perfectly registered"
+      - offset: "Layers shifted (X, Y)"
+      - rotated: "Layers angled"
+      - scaled: "Layers sized differently"
+      - temporal_sequence: "Layers appear/disappear over time"
+
+# ============================================================================
+# MORPHISMS
+# ============================================================================
+
+morphisms:
+  - name: opacity_to_hierarchy
+    source: opacity_ranges
+    target: stack_positions
+    description: "Higher opacity creates stronger visual hierarchy"
+    constraint: "Monotonic relationship (more opacity = more dominance)"
+    intentionality: "Ghost subliminal, Opaque authoritative"
+  
+  - name: blend_to_depth
+    source: blend_modes
+    target: stack_positions
+    description: "Blend modes affect perceived spatial depth"
+    constraint: "Multiply recedes, Screen advances, Normal maintains"
+    intentionality: "Physics of light: darkening = shadow (back), lightening = glow (forward)"
+  
+  - name: stack_to_narrative
+    source: stack_positions
+    target: layer_relationships
+    description: "Stack order determines reading/perception order"
+    constraint: "Top layers read first (Western convention)"
+    intentionality: "Visual attention prioritizes nearest stimulus"
+  
+  - name: mask_to_reveal
+    source: mask_treatments
+    target: layer_relationships
+    description: "Mask treatment determines integration quality"
+    constraint: "Hard edges = discrete, Soft = organic, Gradient = directional"
+    intentionality: "Edge quality communicates material vs atmospheric"
+
+# ============================================================================
+# CONSTRAINTS
+# ============================================================================
+
+constraints:
+  - name: opacity_bounds
+    type: physical
+    description: "0.0 ≤ opacity ≤ 1.0"
+    validation: "Check all opacity values"
+  
+  - name: z_index_uniqueness
+    type: structural
+    description: "Each stack position has unique z-index"
+    validation: "No two positions at same depth"
+  
+  - name: layer_count_practical
+    type: perceptual
+    description: "2-20 layers (below 2 no composition, above 20 cognitive overload)"
+    validation: "Count layers in stack"
+
+# ============================================================================
+# INTENTIONALITY
+# ============================================================================
+
+intentionality:
+  opacity_semantics: |
+    Ghost (5-15%): Below sustained attention threshold, subliminal
+    Reference (25-40%): Present but subordinate, contextual
+    Dialogue (50-60%): Equal weight, perceptual oscillation
+    Dominant (70-85%): Clear hierarchy, contextual awareness
+    Opaque (90-100%): Complete visual authority
+  
+  blend_physics: |
+    Multiply = light absorption → darkening → atmospheric perspective → recedes
+    Screen = light emission → brightening → glow/proximity → advances
+    Overlay = surface texture → maintains spatial plane
+    Normal = physical stacking → clear hierarchy
+  
+  stack_narrative: |
+    Top layers read first (nearest stimulus, Western reading convention)
+    Base provides foundation (substrate)
+    Atmospheric provides context (environmental)
+    Floating exists outside composition (interface, meta)
+  
+  mask_perception: |
+    Hard edges = object boundaries (discrete parsing)
+    Soft feather = organic transitions (atmospheric integration)
+    Gradient reveal = directional narrative (temporal/spatial)
+    Textural = material quality (surface characteristics)
+
+# ============================================================================
+# COMPOSITION WITH OTHER OLOGS
+# ============================================================================
+
+composition_compatibility:
+  ANY_DOMAIN:
+    description: "Layering is universal compositor for ALL domains"
+    connecting_types: "Any domain output → layer specification"
+    composition_mode: sequential
+    integration_strategy: first_wins
+    intentionality: "Layering is the final compositional step"
+    note: "This is the master compositor that ALL other domains feed into"

@@ -1,0 +1,437 @@
+# LAYERING VISUAL VOCABULARY - LAYER 2: INTENTIONALITY PRINCIPLES
+# Purpose: Explain WHY layering aesthetic choices work through sensory mechanics
+# Framework: Cognitive, perceptual, and cultural principles underlying visual layering
+
+layering_intentionality:
+  metadata:
+    version: "1.0.0"
+    purpose: "Bridge domain vocabulary to visual parameters via sensory reasoning"
+    scope: "Explain mechanisms, not just mappings"
+
+  # OPACITY SEMANTICS - Why transparency levels create specific meanings
+  
+  opacity_intentionality:
+    
+    ghost_layers_5_to_15_percent:
+      perceptual_mechanism: "Below threshold of sustained attention"
+      cognitive_effect: "Peripheral awareness without focus demand"
+      why_it_works: "Human vision prioritizes high-contrast edges; low opacity creates subliminal context"
+      cultural_associations:
+        - "Watermarks signal authenticity without competing with content"
+        - "Ghosts/spirits represented as translucent in visual culture"
+        - "Memory/past depicted as faded in narrative convention"
+      sensory_principle: "Retinal response to contrast threshold"
+      use_when: "Need contextual information that shouldn't demand cognitive load"
+      
+    reference_layers_25_to_40_percent:
+      perceptual_mechanism: "Present but hierarchically subordinate"
+      cognitive_effect: "Visible foundation that informs without competing"
+      why_it_works: "Sufficient opacity to read, insufficient to dominate—creates information layering"
+      cultural_associations:
+        - "Architectural construction lines in technical drawings"
+        - "Underpainting in oil painting tradition"
+        - "Palimpsest manuscripts showing previous text"
+      sensory_principle: "Figure-ground segregation through contrast"
+      use_when: "Showing process, context, or supporting information"
+      
+    dialogue_layers_50_to_60_percent:
+      perceptual_mechanism: "Equal visual weight creates perceptual oscillation"
+      cognitive_effect: "Viewer alternates attention between layers"
+      why_it_works: "Ambiguous hierarchy forces active engagement—no clear figure/ground"
+      cultural_associations:
+        - "Double exposure in surrealist photography"
+        - "Superimposition in film for dream sequences"
+        - "Yin-yang balanced duality"
+      sensory_principle: "Bistable perception (like Rubin's vase)"
+      use_when: "Creating conceptual dialogue, temporal collapse, or ambiguous relationships"
+      
+    dominant_layers_70_to_85_percent:
+      perceptual_mechanism: "Clear hierarchy while maintaining substrate visibility"
+      cognitive_effect: "Primary reading with contextual awareness"
+      why_it_works: "High enough for readability, low enough to preserve depth cues"
+      cultural_associations:
+        - "Stained glass—color dominant but light visible through"
+        - "Tracing paper overlays in design process"
+        - "Heads-up display transparency in sci-fi"
+      sensory_principle: "Luminance contrast threshold for text legibility"
+      use_when: "Primary content that benefits from visible context"
+      
+    opaque_layers_90_to_100_percent:
+      perceptual_mechanism: "Complete occlusion of substrate"
+      cognitive_effect: "Absolute visual authority—no ambiguity"
+      why_it_works: "Mimics physical world where opaque objects block view"
+      cultural_associations:
+        - "Photographic prints—complete coverage"
+        - "Paper collage—material opacity"
+        - "Digital cutout—clean separation"
+      sensory_principle: "Total light blocking—physical world analogy"
+      use_when: "Definitive statements, clean separation, no contextual bleed"
+
+  # BLEND MODE PHYSICS - Why mathematical operations create spatial illusions
+  
+  blend_mode_intentionality:
+    
+    multiply_as_shadow_logic:
+      mathematical_truth: "A × B always darkens (values < 1.0)"
+      physical_world_analogy: "Light absorption by materials"
+      perceptual_consequence: "Darkening signals depth recession in atmospheric perspective"
+      why_brain_interprets_as_shadow:
+        - "Real shadows result from light blocked by objects (multiplicative reduction)"
+        - "Farther objects appear darker due to atmospheric scattering"
+        - "Brain evolved to interpret darkening as 'blocked light' or 'distance'"
+      sensory_principle: "Atmospheric perspective—distant objects lose contrast and darken"
+      intentional_use: "Push layers back in space, create shadow effects, age/patina"
+      
+    screen_as_light_emission:
+      mathematical_truth: "1 - ((1-A) × (1-B)) always lightens"
+      physical_world_analogy: "Light sources adding to scene"
+      perceptual_consequence: "Lightening signals advancement and luminosity"
+      why_brain_interprets_as_glow:
+        - "Real light sources brighten surrounding areas additively"
+        - "Closer objects appear brighter (inverse square law of light)"
+        - "Brain interprets brightening as 'emitting light' or 'proximity'"
+      sensory_principle: "Luminance as depth cue—brighter = closer"
+      intentional_use: "Pull layers forward, create glow effects, ethereal atmosphere"
+      
+    overlay_as_texture:
+      mathematical_truth: "Conditional multiply (darks) and screen (lights)"
+      physical_world_analogy: "Surface texture modulating reflected light"
+      perceptual_consequence: "Preserves underlying value structure while adding variation"
+      why_brain_interprets_as_material:
+        - "Real textures create local darkening (grooves) and lightening (peaks)"
+        - "Material quality emerges from micro-scale light variation"
+        - "Brain reads contrast variation as surface roughness"
+      sensory_principle: "Texture as luminance variance at fine scale"
+      intentional_use: "Add material quality, paper grain, fabric weave, surface character"
+      
+    difference_as_disruption:
+      mathematical_truth: "|A - B| inverts relationships locally"
+      physical_world_analogy: "None—this is non-physical"
+      perceptual_consequence: "Creates cognitive dissonance and visual tension"
+      why_brain_finds_it_unsettling:
+        - "No natural light physics produce this effect"
+        - "Selective inversion breaks object constancy"
+        - "Familiar forms become alien through mathematical transformation"
+      sensory_principle: "Violation of physical light behavior"
+      intentional_use: "Psychedelic effects, data visualization differences, intentional disruption"
+      
+    normal_as_physical_stacking:
+      mathematical_truth: "Simple alpha compositing—A over B"
+      physical_world_analogy: "Paper stacked on paper, paint over canvas"
+      perceptual_consequence: "Straightforward spatial hierarchy"
+      why_brain_interprets_naturally:
+        - "Matches everyday experience of physical layering"
+        - "Transparent materials (glass, acetate) work this way"
+        - "No cognitive load to parse the relationship"
+      sensory_principle: "Direct physical world correspondence"
+      intentional_use: "Clean layering, clear hierarchy, minimal conceptual complexity"
+
+  # STACK POSITION NARRATIVE - Why vertical order creates temporal sequence
+  
+  stack_position_intentionality:
+    
+    why_top_layers_read_first:
+      cultural_factor: "Western reading convention—top-to-bottom processing"
+      perceptual_factor: "Visual system prioritizes nearest/most recent stimulus"
+      cognitive_factor: "Working memory loads most recent information first"
+      physical_world_analogy: "Recent events on top (mail pile, geological strata)"
+      sensory_principle: "Temporal recency = spatial proximity in mental models"
+      intentional_use: "Place most important information in top layers"
+      
+    why_base_establishes_context:
+      cultural_factor: "Foundation metaphor—buildings rest on ground"
+      perceptual_factor: "Background provides reference frame for figure"
+      cognitive_factor: "Context before detail in information processing"
+      physical_world_analogy: "Canvas, paper, substrate comes first in creation"
+      sensory_principle: "Figure-ground segregation requires established ground"
+      intentional_use: "Establish spatial or conceptual foundation first"
+      
+    why_atmospheric_layers_feel_distant:
+      cultural_factor: "Environmental effects = background in landscape painting"
+      perceptual_factor: "Low contrast = far distance in atmospheric perspective"
+      cognitive_factor: "Low salience information processed as context"
+      physical_world_analogy: "Haze, fog, distance cues in real environment"
+      sensory_principle: "Contrast reduction as depth cue"
+      intentional_use: "Subtle environmental context that doesn't compete"
+      
+    why_floating_layers_feel_meta:
+      cultural_factor: "Interface elements 'above' content in digital convention"
+      perceptual_factor: "Highest contrast/opacity demands immediate attention"
+      cognitive_factor: "Meta-information processed separately from content"
+      physical_world_analogy: "Labels on museum exhibits, captions on photos"
+      sensory_principle: "Spatial separation for functional distinction"
+      intentional_use: "Labels, legends, credits, interface elements"
+
+  # MASK TREATMENT SEMANTICS - Why edge quality affects perception
+  
+  mask_treatment_intentionality:
+    
+    hard_edges_as_discrete_objects:
+      perceptual_mechanism: "Sharp transitions signal object boundaries"
+      cognitive_effect: "Brain parses as separate, independent elements"
+      why_it_works: "Matches real-world object edges (table against wall, book on desk)"
+      cultural_associations:
+        - "Cut paper collage tradition"
+        - "Graphic design precision"
+        - "Technical illustration clarity"
+      sensory_principle: "Edge detection neurons fire strongly at sharp contrasts"
+      use_when: "Deliberate separation, geometric forms, technical precision"
+      
+    soft_feathers_as_natural_integration:
+      perceptual_mechanism: "Gradual transitions suggest continuous surface or atmosphere"
+      cognitive_effect: "Brain integrates as single coherent space"
+      why_it_works: "Matches natural focus falloff, atmospheric diffusion, soft shadows"
+      cultural_associations:
+        - "Photographic depth of field"
+        - "Atmospheric perspective in painting"
+        - "Cinematic vignetting"
+      sensory_principle: "Gaussian blur mimics lens optics and atmospheric scatter"
+      use_when: "Organic integration, photographic realism, gentle emphasis"
+      
+    gradient_reveals_as_narrative:
+      perceptual_mechanism: "Directional fade suggests spatial or temporal progression"
+      cognitive_effect: "Brain reads as movement, change, or transition"
+      why_it_works: "Matches experience of fog lifting, light fading, time passing"
+      cultural_associations:
+        - "Sunrise/sunset progression"
+        - "Memory fading over time"
+        - "Depth fog in landscape"
+      sensory_principle: "Directional gradients encode motion or depth information"
+      use_when: "Temporal transitions, spatial depth, narrative progression"
+      
+    textural_masks_as_material:
+      perceptual_mechanism: "Irregular edges suggest physical material properties"
+      cognitive_effect: "Brain attributes materiality and tactility"
+      why_it_works: "Matches torn paper, brush strokes, weathered surfaces"
+      cultural_associations:
+        - "Grunge aesthetic—distressed materials"
+        - "Hand-made craft tradition"
+        - "Organic natural forms"
+      sensory_principle: "Edge irregularity encodes material information"
+      use_when: "Craft aesthetic, organic quality, material authenticity"
+
+  # LAYER RELATIONSHIP DYNAMICS - Why spatial transformations affect meaning
+  
+  layer_relationship_intentionality:
+    
+    aligned_layers_as_unity:
+      perceptual_mechanism: "Perfect registration suggests single integrated image"
+      cognitive_effect: "Brain fuses into coherent whole"
+      why_it_works: "No spatial conflict to resolve—layers read as aspects of same space"
+      cultural_associations:
+        - "CMYK color separation (perfectly registered)"
+        - "Channel-based adjustments in photo editing"
+        - "Multi-pass rendering in CGI"
+      sensory_principle: "Spatial correspondence = object unity"
+      use_when: "Unified image, color corrections, technical adjustments"
+      
+    offset_layers_as_disruption:
+      perceptual_mechanism: "Misregistration creates double images and ghosting"
+      cognitive_effect: "Brain struggles to fuse—maintains separate percepts"
+      why_it_works: "Spatial conflict prevents integration—signals intentional fragmentation"
+      cultural_associations:
+        - "3D anaglyph (intentional chromatic aberration)"
+        - "Drop shadows (spatial offset = depth)"
+        - "Printer misregistration (mechanical error aesthetic)"
+      sensory_principle: "Spatial mismatch = multiple objects or intentional effect"
+      use_when: "Depth suggestion, glitch aesthetic, temporal displacement"
+      
+    rotated_layers_as_energy:
+      perceptual_mechanism: "Diagonal lines increase visual tension"
+      cognitive_effect: "Brain interprets as dynamic, unstable, energetic"
+      why_it_works: "Gravity-aligned (vertical/horizontal) feels stable; tilted feels active"
+      cultural_associations:
+        - "Cubist multiple perspectives"
+        - "Dynamic diagonals in Constructivism"
+        - "Dutch angle in cinematography"
+      sensory_principle: "Vestibular system interprets non-aligned orientations as motion/instability"
+      use_when: "Energy, tension, multiple viewpoints, disrupted stability"
+      
+    scaled_layers_as_hierarchy:
+      perceptual_mechanism: "Size difference = importance or distance"
+      cognitive_effect: "Larger elements dominate attention and perceived significance"
+      why_it_works: "Matches real-world perspective (near = large, far = small)"
+      cultural_associations:
+        - "Medieval hierarchical scaling (important figures larger)"
+        - "Forced perspective in photography"
+        - "Interface element sizing for importance"
+      sensory_principle: "Size as social/spatial significance cue"
+      use_when: "Emphasis hierarchy, depth suggestion, compositional dominance"
+
+  # COMPOSITIONAL PATTERN INTENTIONALITY - Why specific stacks work for domains
+  
+  compositional_pattern_reasoning:
+    
+    architectural_site_analysis:
+      why_this_stack_works:
+        - "Base aerial photo (60% opacity): Shows existing reality without overwhelming"
+        - "Mid property boundaries (70% multiply): Legal constraints darken/recede behind program"
+        - "Top program zones (50% screen): Proposed future glows/advances forward"
+        - "Floating labels (100%): Meta-information clearly separated"
+      cognitive_narrative: "Past → present → future read bottom to top"
+      sensory_logic: "Multiply (constraints) recede, screen (possibilities) advance"
+      domain_expertise_preserved: "Architect thinks in 'site analysis layers'—this matches mental model"
+      
+    printmaking_overprint:
+      why_this_stack_works:
+        - "Base key plate (100%): Defines edges/structure like physical printmaking"
+        - "Mid color layers (40-30% multiply): Mimic transparent ink overlays"
+        - "Textural masks: Simulate paper texture and ink absorption irregularities"
+      cognitive_narrative: "Structure first, color second—matches physical process"
+      sensory_logic: "Multiply mimics real ink absorption (darker overlaps)"
+      domain_expertise_preserved: "Printmaker thinks in 'registration and overprinting'—this is direct translation"
+      
+    cartographic_thematic_overlay:
+      why_this_stack_works:
+        - "Atmospheric hillshade (15% multiply): Subtle terrain without competing"
+        - "Base map (80%): Geographic foundation clearly readable"
+        - "Mid thematic data (60% screen): Information advances/emphasizes"
+        - "Floating legend (100%): Reference info outside spatial hierarchy"
+      cognitive_narrative: "Geography → data → interpretation aids"
+      sensory_logic: "Terrain recedes (multiply), data advances (screen)"
+      domain_expertise_preserved: "Cartographer thinks in 'base + overlay + annotation'—preserved exactly"
+      
+    photographic_double_exposure:
+      why_this_stack_works:
+        - "Base subject (70%): Primary image maintains dominance"
+        - "Mid secondary (50% screen + gradient): Ghostly overlap suggests temporal/spatial superposition"
+      cognitive_narrative: "Two moments/places collapsed into single frame"
+      sensory_logic: "Screen blend creates ethereal glow—suggests memory/dream/non-physical"
+      domain_expertise_preserved: "Photographer thinks in 'exposures layered'—literal translation"
+      
+    collage_fragmentation:
+      why_this_stack_works:
+        - "Multiple mid layers with hard edges: Clean cut separations"
+        - "Rotation/offset relationships: Deliberate spatial disruption"
+        - "Textural masks on some: Mix hard geometric with organic tears"
+      cognitive_narrative: "No single reading order—deliberate visual democracy/chaos"
+      sensory_logic: "Hard edges prevent integration—maintain fragment identity"
+      domain_expertise_preserved: "Collage artist thinks in 'pieces assembled'—spatial relationships preserved"
+
+  # CROSS-DOMAIN INTEGRATION PRINCIPLES
+  
+  integration_intentionality:
+    
+    why_layering_is_master_compositor:
+      conceptual_role: "Layering transcends any single domain—all visual media use it"
+      mathematical_role: "Layering provides the composition operation for functors"
+      practical_role: "Any Lushy domain output can become a layer input"
+      
+    functor_composition_logic:
+      coherent_flow_cropping_grid_layering:
+        intentionality: "Establish frame → organize within → stack results"
+        why_this_order: "Each step refines scope: whole image → subdivisions → depth"
+        result_character: "Unified, hierarchical, readable"
+        
+      collage_flow_grid_cropping_layering:
+        intentionality: "Organize → fragment → stack pieces"
+        why_this_order: "Grid creates structure, crop violates it, layer shows fragments"
+        result_character: "Disrupted, multi-vocal, energetic"
+        
+      depth_flow_layering_cropping_grid:
+        intentionality: "Establish depth → focus on planes → organize each plane"
+        why_this_order: "Prioritizes spatial depth over surface organization"
+        result_character: "Atmospheric, spatial, dimensional"
+    
+    preservation_of_domain_intent:
+      principle: "Domain vocabulary must survive translation through composition"
+      example: "Jazz 'call and response' → layering dialogue layers (50-60% opacity)"
+      validation: "Expert should recognize their terminology in final output parameters"
+      
+    categorical_rigor:
+      morphism_preservation: "Stack order morphisms must compose correctly"
+      constraint_propagation: "Opacity constraints from one domain affect blend mode choices in composition"
+      identity_preservation: "No-op layering (single layer 100% normal) = identity functor"
+
+  # VALIDATION THROUGH INTENTIONALITY
+  
+  intentionality_checks:
+    
+    does_opacity_match_semantic_intent:
+      question: "Is the visibility level appropriate for the information hierarchy?"
+      validation: "Ghost info should be ghost opacity, primary info should be dominant opacity"
+      
+    does_blend_mode_match_spatial_intent:
+      question: "Should this layer recede (multiply) or advance (screen)?"
+      validation: "Contextual info recedes, focal info advances"
+      
+    does_stack_order_match_narrative_intent:
+      question: "Does reading top-to-bottom tell the intended story?"
+      validation: "Most important first (top) or foundation first (bottom)?"
+      
+    do_masks_match_integration_intent:
+      question: "Should edges be discrete (hard) or blended (soft)?"
+      validation: "Geometric = hard, organic = soft, atmospheric = gradient"
+      
+    do_relationships_match_coherence_intent:
+      question: "Should layers align (unity) or offset (disruption)?"
+      validation: "Unified composition = aligned, fragmented = transformed"
+
+  # CULTURAL AND HISTORICAL CONTEXT
+  
+  historical_layering_practices:
+    
+    medieval_illuminated_manuscripts:
+      technique: "Gold leaf under transparent pigments"
+      intentionality: "Divine light (gold) glowing through earthly colors"
+      modern_equivalent: "Screen blend mode at 40% opacity"
+      
+    renaissance_oil_glazing:
+      technique: "Transparent color layers over opaque underpainting"
+      intentionality: "Build luminosity through optical mixing"
+      modern_equivalent: "Multiple multiply layers at 20-40% opacity"
+      
+    japanese_woodblock_printing:
+      technique: "Sequential color blocks, precise registration"
+      intentionality: "Flat color areas building complex images"
+      modern_equivalent: "Hard edge masks, aligned layers, normal blend"
+      
+    surrealist_photomontage:
+      technique: "Cut and paste photographs with visible edges"
+      intentionality: "Juxtaposition creating new meaning"
+      modern_equivalent: "Hard edge masks, offset layers, high opacity"
+      
+    abstract_expressionist_washes:
+      technique: "Diluted paint layers showing through"
+      intentionality: "Process and accident as content"
+      modern_equivalent: "Textural masks, 30-50% opacity, multiply blend"
+      
+    digital_motion_graphics:
+      technique: "Render passes composited in layers"
+      intentionality: "Control and iterate each visual element separately"
+      modern_equivalent: "Full layer stack with atmospheric, base, mid, top, floating"
+
+  # PERCEPTUAL PSYCHOLOGY FOUNDATIONS
+  
+  perceptual_principles:
+    
+    gestalt_layering:
+      proximity: "Layers close in z-space group perceptually"
+      similarity: "Similar opacity/blend modes group perceptually"
+      continuity: "Gradient masks create perceptual flow between layers"
+      closure: "Hard masks create completed shapes"
+      figure_ground: "High opacity = figure, low opacity = ground"
+      
+    depth_perception_cues:
+      atmospheric_perspective: "Lower opacity + multiply = distance"
+      occlusion: "Opaque layers hide substrate completely"
+      relative_size: "Scaled layers suggest depth"
+      luminance: "Screen blend suggests proximity/glow"
+      
+    attention_and_salience:
+      high_contrast_wins: "Opaque layers demand attention first"
+      motion_detection: "Offset/rotated layers suggest movement"
+      novelty_response: "Unusual blends (difference) grab attention"
+      
+    color_perception_in_layers:
+      subtractive_mixing: "Multiply approximates physical paint mixing"
+      additive_mixing: "Screen approximates light mixing"
+      simultaneous_contrast: "Adjacent layers affect each other's perceived color"
+
+  # SUMMARY: INTENTIONALITY AS BRIDGE
+  
+  conclusion:
+    purpose: "Layer 2 explains the WHY behind Layer 1's WHAT"
+    method: "Sensory mechanics, cognitive principles, cultural associations"
+    outcome: "Domain experts can trust that their vocabulary preserves intent"
+    validation: "Every parameter choice has explicit perceptual/cognitive justification"

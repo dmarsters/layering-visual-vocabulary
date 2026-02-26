@@ -1,0 +1,412 @@
+# HERALDIC BLAZONRY OLOG - Layer 1: Categorical Structure
+# Domain: Heraldic visual vocabulary for coat of arms composition
+# Expert: Herald, heraldic artist
+# Purpose: Translate heraldic terminology into visual parameters
+
+metadata:
+  domain_name: heraldic_blazonry
+  olog_type: visual_aesthetic
+  version: "1.0"
+  expert_domain: heraldry
+  created: 2024-12-08
+  description: "Heraldic visual vocabulary with tinctures, ordinaries, charges, fields"
+
+# ============================================================================
+# TYPES (Objects in the category)
+# ============================================================================
+
+types:
+  # Tinctures (Colors and Metals)
+  tinctures:
+    description: "Heraldic colors and metals"
+    members:
+      metals:
+        - or: "Gold/yellow"
+        - argent: "Silver/white"
+      colors:
+        - gules: "Red"
+        - azure: "Blue"
+        - sable: "Black"
+        - vert: "Green"
+        - purpure: "Purple"
+      furs:
+        - ermine: "White with black spots"
+        - vair: "Blue and white alternating"
+    
+  # Ordinaries (Basic geometric divisions)
+  ordinaries:
+    description: "Fundamental geometric shapes that divide the shield"
+    members:
+      - pale: "Vertical band down center (1/3 width)"
+      - fess: "Horizontal band across middle (1/3 height)"
+      - bend: "Diagonal band from dexter chief to sinister base"
+      - bend_sinister: "Diagonal band from sinister chief to dexter base"
+      - chevron: "Inverted V shape, point upward"
+      - cross: "Vertical and horizontal bands intersecting at center"
+      - saltire: "X-shaped diagonal cross"
+      - chief: "Horizontal band at top (1/3 height)"
+      - base: "Horizontal band at bottom (1/3 height)"
+  
+  # Charges (Objects placed on the shield)
+  charges:
+    description: "Objects, animals, or symbols placed on the field"
+    members:
+      animals:
+        - lion_rampant: "Lion standing on hind legs, facing dexter"
+        - lion_passant: "Lion walking, facing dexter"
+        - eagle_displayed: "Eagle with wings spread, facing viewer"
+        - eagle_rising: "Eagle with wings raised, facing dexter"
+      objects:
+        - fleur_de_lis: "Stylized lily flower"
+        - roundel: "Circular disk (color-named: bezant=gold, plate=silver)"
+        - mullet: "Five-pointed star"
+        - crescent: "Crescent moon"
+      geometric:
+        - lozenge: "Diamond shape"
+        - fusil: "Elongated diamond"
+        - mascle: "Voided lozenge (outline only)"
+  
+  # Fields (Background treatments)
+  fields:
+    description: "Base patterns and divisions of the shield"
+    members:
+      plain:
+        - plain: "Single tincture, no division"
+      divisions:
+        - party_per_pale: "Divided vertically in half"
+        - party_per_fess: "Divided horizontally in half"
+        - party_per_bend: "Divided diagonally"
+        - quarterly: "Divided into four quadrants"
+        - party_per_chevron: "Divided by chevron line"
+      variations:
+        - barry: "Horizontal stripes (even number)"
+        - paly: "Vertical stripes (even number)"
+        - bendy: "Diagonal stripes"
+        - checky: "Checkerboard pattern"
+  
+  # Compositions (Complete arrangements)
+  compositions:
+    description: "Complete heraldic designs with layered elements"
+    members:
+      - simple: "Field + single ordinary or charge"
+      - compound: "Field + ordinary + charges"
+      - quartered: "Shield divided into quarters, each with own design"
+      - marshalled: "Multiple coats combined (marriage, office)"
+      - dimidiated: "Two coats split and joined vertically"
+
+# ============================================================================
+# MORPHISMS (Arrows/Relationships in the category)
+# ============================================================================
+
+morphisms:
+  # Rule of Tincture: Color on metal or metal on color
+  - name: tincture_contrast
+    source: tinctures
+    target: fields
+    description: "Rule of tincture: color must be on metal or metal on color"
+    constraint: "No color on color, no metal on metal (except furs)"
+    intentionality: "Visual contrast ensures legibility at distance (battlefield identification)"
+    examples:
+      - valid: "Gules (red) on argent (silver) field"
+      - valid: "Or (gold) on azure (blue) field"
+      - invalid: "Gules on azure (color on color)"
+      - invalid: "Or on argent (metal on metal)"
+  
+  # Ordinary Structure
+  - name: ordinary_to_composition
+    source: ordinaries
+    target: compositions
+    description: "Ordinaries provide structural framework for composition"
+    constraint: "Ordinaries divide shield into geometric regions"
+    intentionality: "Creates visual hierarchy and organization"
+    examples:
+      - "Pale divides shield vertically: dexter (right) and sinister (left) regions"
+      - "Fess divides horizontally: chief (top) and base (bottom) regions"
+      - "Quarterly creates four equal quadrants for complex compositions"
+  
+  # Charge Placement
+  - name: charge_placement
+    source: charges
+    target: ordinaries
+    description: "Charges positioned relative to ordinaries or field divisions"
+    constraint: "Charges respect compositional structure"
+    intentionality: "Maintains heraldic grammar and readability"
+    examples:
+      - "Lion rampant on pale: centered within vertical band"
+      - "Three lions passant on fess: arranged horizontally"
+      - "Eagle displayed on chief: centered in upper band"
+  
+  # Field Foundation
+  - name: field_foundation
+    source: fields
+    target: compositions
+    description: "Field establishes base for all other elements"
+    constraint: "Field is always the foundation layer (z=0)"
+    intentionality: "Provides substrate for charges and ordinaries"
+    examples:
+      - "Quarterly field → four distinct regions for charges"
+      - "Barry field → horizontal striping visible through charges"
+  
+  # Tincture to Ordinary
+  - name: tincture_to_ordinary
+    source: tinctures
+    target: ordinaries
+    description: "Ordinaries use tinctures following rule of tincture"
+    constraint: "Ordinary tincture must contrast with field tincture"
+    intentionality: "Ensures ordinary is visible against field"
+    examples:
+      - "Argent pale on gules field (metal on color)"
+      - "Azure fess on or field (color on metal)"
+  
+  # Composition Complexity
+  - name: layering_complexity
+    source: ordinaries
+    target: charges
+    description: "Charges layer over ordinaries with visual hierarchy"
+    constraint: "Maximum 3-4 distinct elements for readability"
+    intentionality: "Prevents visual clutter, maintains identification function"
+    examples:
+      - "Simple: Gules, a pale argent (red field, silver vertical band)"
+      - "Compound: Azure, a fess or, three lions passant guardant or (blue field, gold band, three gold lions)"
+  
+  # Directional Orientation
+  - name: dexter_orientation
+    source: charges
+    target: compositions
+    description: "Charges face dexter (shield's right, viewer's left) by default"
+    constraint: "Animals and objects have heraldic orientation"
+    intentionality: "Maintains heraldic convention and consistency"
+    examples:
+      - "Lion rampant faces dexter unless specified 'contourne'"
+      - "Eagle rising faces dexter by default"
+
+# ============================================================================
+# CONSTRAINTS (Coherence conditions)
+# ============================================================================
+
+constraints:
+  # Rule of Tincture (fundamental)
+  - name: rule_of_tincture
+    type: categorical
+    description: "Color must not be placed directly on color, metal not on metal"
+    validation: "Check all tincture pairs in composition"
+    exceptions:
+      - "Furs (ermine, vair) can be placed on any tincture"
+      - "Small charges (like crowns) may violate for emphasis"
+  
+  # Visual Complexity
+  - name: complexity_limit
+    type: practical
+    description: "Maximum 3-4 distinct elements for battlefield recognition"
+    validation: "Count ordinaries + charge types"
+    rationale: "Historical function: identification at distance"
+  
+  # Compositional Hierarchy
+  - name: layer_ordering
+    type: visual
+    description: "Field → Ordinaries → Charges (z-index ordering)"
+    validation: "Ensure proper layering in visual output"
+    rationale: "Maintains structural clarity"
+  
+  # Geometric Proportions
+  - name: ordinary_proportions
+    type: geometric
+    description: "Ordinaries have canonical widths (typically 1/3 shield)"
+    validation: "Pale width = 1/3 shield width, Fess height = 1/3 shield height"
+    rationale: "Visual balance and heraldic tradition"
+  
+  # Charge Sizing
+  - name: charge_scale
+    type: visual
+    description: "Charges should be visible but not overwhelming"
+    validation: "Charge size = 40-60% of available region"
+    rationale: "Legibility and aesthetic balance"
+
+# ============================================================================
+# COMMUTATIVE DIAGRAMS (Coherence proofs)
+# ============================================================================
+
+commutative_diagrams:
+  # Field → Ordinary → Charge composition
+  - name: composition_coherence
+    description: "Multiple paths to final composition must yield same result"
+    diagram: |
+      Field ----tincture_contrast---> Ordinary
+        |                                |
+        |                                |
+        field_foundation          charge_placement
+        |                                |
+        v                                v
+      Composition <---layering------- Charge
+    
+    coherence: "Field → Composition → add Ordinary → add Charge = Field → Ordinary → Charge → Composition"
+    validation: "Both paths produce same visual result"
+  
+  # Tincture rule preservation
+  - name: tincture_preservation
+    description: "Rule of tincture maintained through all morphisms"
+    diagram: |
+      Tincture1 ---contrast---> Field
+           |                       |
+           |                       |
+      tincture_to_ordinary    ordinary_to_composition
+           |                       |
+           v                       v
+      Ordinary ----structure---> Composition
+    
+    coherence: "Tincture contrast preserved at every composition level"
+    validation: "Check tincture pairs at each step"
+
+# ============================================================================
+# INTENTIONALITY NOTES (Why this structure works)
+# ============================================================================
+
+intentionality:
+  historical_function: |
+    Heraldry emerged for battlefield identification. Visual elements must be:
+    - High contrast (rule of tincture ensures visibility)
+    - Geometrically simple (ordinaries are basic shapes)
+    - Limited complexity (3-4 elements maximum)
+    - Consistent orientation (dexter facing maintains convention)
+  
+  visual_principles: |
+    - Field provides foundation (substrate for all elements)
+    - Ordinaries create structure (divide space geometrically)
+    - Charges add meaning (represent family, office, or achievement)
+    - Layering maintains hierarchy (field < ordinary < charge)
+  
+  categorical_structure: |
+    Heraldic grammar is inherently categorical:
+    - Types (tinctures, ordinaries, charges) are objects
+    - Morphisms (placement, contrast, layering) are arrows
+    - Constraints (rule of tincture, proportions) are coherence conditions
+    - Compositions follow functorial structure (preserve relationships)
+  
+  translation_to_visual: |
+    This olog translates to visual parameters:
+    - Tinctures → RGB colors with specific hex values
+    - Ordinaries → SVG paths with geometric definitions
+    - Charges → Symbol libraries with canonical representations
+    - Compositions → Layer stacks with z-ordering and blend modes
+    
+    The layering-visual-vocabulary server can consume heraldic outputs:
+    - Field layer: base, opaque (100%), normal blend
+    - Ordinary layer: mid, dominant (80%), normal blend, hard edge
+    - Charge layer: top, opaque (100%), normal blend, hard edge
+
+# ============================================================================
+# USAGE EXAMPLES
+# ============================================================================
+
+examples:
+  simple_blazon:
+    description: "Gules, a pale argent"
+    translation:
+      field: "Gules (red)"
+      ordinary: "Pale (vertical band), argent (silver)"
+      composition: "Red shield with centered silver vertical band"
+    visual_parameters:
+      - layer: field
+        content: red_solid
+        opacity: 1.0
+        blend: normal
+        position: base
+      - layer: ordinary
+        content: pale_vertical_band
+        opacity: 1.0
+        blend: normal
+        position: mid
+        mask: hard_edge
+  
+  compound_blazon:
+    description: "Azure, a fess or, three lions passant guardant or"
+    translation:
+      field: "Azure (blue)"
+      ordinary: "Fess (horizontal band), or (gold)"
+      charges: "Three lions passant guardant (walking, facing viewer), or (gold)"
+      composition: "Blue shield with gold horizontal band containing three gold lions"
+    visual_parameters:
+      - layer: field
+        content: blue_solid
+        opacity: 1.0
+        blend: normal
+        position: base
+      - layer: ordinary
+        content: fess_horizontal_band
+        opacity: 1.0
+        blend: normal
+        position: mid
+        tincture: gold
+      - layer: charges
+        content: three_lions_passant_guardant
+        opacity: 1.0
+        blend: normal
+        position: top
+        mask: hard_edge
+  
+  quartered_blazon:
+    description: "Quarterly, 1st and 4th gules, 2nd and 3rd or"
+    translation:
+      field: "Quarterly (divided into four quadrants)"
+      quadrants:
+        - q1: "Gules (red)"
+        - q2: "Or (gold)"
+        - q3: "Or (gold)"
+        - q4: "Gules (red)"
+    visual_parameters:
+      - layer: quadrant_1
+        content: red_solid
+        opacity: 1.0
+        position: base
+        region: top_left
+      - layer: quadrant_2
+        content: gold_solid
+        opacity: 1.0
+        position: base
+        region: top_right
+      - layer: quadrant_3
+        content: gold_solid
+        opacity: 1.0
+        position: base
+        region: bottom_left
+      - layer: quadrant_4
+        content: red_solid
+        opacity: 1.0
+        position: base
+        region: bottom_right
+
+# ============================================================================
+# COMPOSITION WITH OTHER OLOGS
+# ============================================================================
+
+composition_compatibility:
+  # Can compose with jazz improvisation
+  jazz_improvisation:
+    connecting_types:
+      - heraldry_compositions: "Map to jazz_forms (AABA, blues)"
+      - heraldry_ordinaries: "Map to jazz_phrases (call, response)"
+    composition_mode: sequential
+    integration_strategy: merge
+    intentionality: "Heraldic structure with jazz temporal dynamics"
+    example: "Quarterly composition with call-response phrasing in quadrants"
+  
+  # Can compose with layering vocabulary
+  layering_visual_vocabulary:
+    connecting_types:
+      - heraldry_fields: "Map to base layers"
+      - heraldry_ordinaries: "Map to mid layers"
+      - heraldry_charges: "Map to top layers"
+    composition_mode: sequential
+    integration_strategy: first_wins
+    intentionality: "Heraldic elements become layer specifications"
+    example: "Field → base layer (opaque), Ordinary → mid layer (80%), Charges → top layer (100%)"
+  
+  # Can compose with grid composition
+  grid_composition:
+    connecting_types:
+      - heraldry_ordinaries: "Map to grid divisions"
+      - heraldry_quarterly: "Map to 2x2 grid"
+    composition_mode: parallel
+    integration_strategy: merge
+    intentionality: "Heraldic divisions align with grid structures"
+    example: "Quarterly shield as 2x2 grid, pale as 1x3 grid"

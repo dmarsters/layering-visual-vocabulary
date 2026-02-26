@@ -1,0 +1,455 @@
+# JAZZ IMPROVISATION OLOG - Layer 1: Categorical Structure
+# Domain: Jazz temporal structure and improvisation vocabulary
+# Expert: Jazz musician, improviser
+# Purpose: Translate jazz musical concepts into visual temporal parameters
+
+metadata:
+  domain_name: jazz_improvisation
+  olog_type: temporal_structure
+  version: "1.0"
+  expert_domain: jazz_music
+  created: 2024-12-08
+  description: "Jazz improvisation with phrases, tensions, resolutions, forms, rhythms"
+
+# ============================================================================
+# TYPES (Objects in the category)
+# ============================================================================
+
+types:
+  # Phrases (Basic musical units)
+  phrases:
+    description: "Fundamental units of jazz improvisation"
+    members:
+      structural:
+        - call: "Initial statement or question (2-4 bars)"
+        - response: "Answer to call (2-4 bars)"
+        - statement: "Complete melodic idea (4-8 bars)"
+        - development: "Variation or extension of statement"
+        - riff: "Short repeated melodic/rhythmic figure"
+      gestural:
+        - ascending: "Upward melodic motion (building tension)"
+        - descending: "Downward melodic motion (releasing tension)"
+        - static: "Repeated pitch or narrow range (suspension)"
+        - leap: "Large interval jump (surprise, emphasis)"
+  
+  # Tensions (Harmonic/rhythmic instabilities)
+  tensions:
+    description: "States of musical instability requiring resolution"
+    members:
+      harmonic:
+        - dissonance: "Non-chord tones creating friction"
+        - tritone: "Augmented 4th/diminished 5th (maximum tension)"
+        - suspension: "Held note from previous chord"
+        - altered_extension: "Raised or lowered 9th, 11th, 13th"
+      rhythmic:
+        - syncopation: "Emphasis on weak beats"
+        - polyrhythm: "Multiple rhythmic layers"
+        - anticipation: "Note arrives before expected beat"
+        - hemiola: "3 against 2 rhythmic pattern"
+      structural:
+        - dominant_seventh: "V7 chord demanding resolution to I"
+        - half_cadence: "Phrase ending on V (incomplete)"
+        - deceptive_cadence: "V resolving to vi instead of I (surprise)"
+  
+  # Resolutions (Harmonic/rhythmic stabilities)
+  resolutions:
+    description: "States of musical stability and rest"
+    members:
+      harmonic:
+        - tonic_arrival: "Resolution to I chord (home)"
+        - chord_tone_landing: "Melody lands on chord tone"
+        - consonance: "Stable intervals (3rd, 5th, 6th)"
+        - perfect_cadence: "V7 → I resolution (strongest)"
+      rhythmic:
+        - downbeat_emphasis: "Strong beat reinforced"
+        - rhythmic_unison: "All parts align rhythmically"
+        - metric_resolution: "Return to established meter"
+      structural:
+        - phrase_completion: "Musical sentence finished"
+        - form_return: "Return to A section in AABA"
+        - final_cadence: "End of piece resolution"
+  
+  # Forms (Large-scale structures)
+  forms:
+    description: "Architectural templates for jazz compositions"
+    members:
+      standard_forms:
+        - AABA: "32 bars: 8+8+8+8 (statement, restatement, bridge, return)"
+        - blues: "12 bars: I-I-I-I | IV-IV-I-I | V-IV-I-I"
+        - rhythm_changes: "32 bars based on 'I Got Rhythm' (AABA with specific changes)"
+        - ABAC: "32 bars: varied second A section"
+      modal_forms:
+        - modal: "Single chord/scale for extended periods"
+        - vamp: "Repeated harmonic pattern (2-4 chords)"
+        - free: "No predetermined harmonic structure"
+      extended_forms:
+        - through_composed: "Continuously developing, non-repeating"
+        - multi_section: "Multiple distinct sections (intro, verse, chorus, outro)"
+  
+  # Rhythms (Temporal feels)
+  rhythms:
+    description: "Rhythmic vocabularies and swing feels"
+    members:
+      swing_types:
+        - medium_swing: "Standard triplet-based swing (120-180 BPM)"
+        - up_tempo: "Fast swing (200+ BPM)"
+        - ballad: "Slow, rubato or straight feel (60-80 BPM)"
+        - latin: "Straight 8th notes with clave rhythm"
+      subdivisions:
+        - triplet: "3 notes per beat (shuffle feel)"
+        - sixteenth: "4 notes per beat (double-time feel)"
+        - quintuplet: "5 notes per beat (complex polyrhythm)"
+      articulations:
+        - legato: "Smooth, connected notes"
+        - staccato: "Short, detached notes"
+        - sforzando: "Sudden accent"
+  
+  # Compositions (Complete improvisations)
+  compositions:
+    description: "Complete jazz improvisations with form and development"
+    members:
+      - head_solo_head: "Standard format: melody, improvisation, melody"
+      - collective_improvisation: "New Orleans style, all parts improvise simultaneously"
+      - trading_fours: "Soloists alternate 4-bar phrases"
+      - shout_chorus: "Final ensemble chorus with riffs"
+      - cadenza: "Unaccompanied solo passage"
+
+# ============================================================================
+# MORPHISMS (Arrows/Relationships in the category)
+# ============================================================================
+
+morphisms:
+  # Call and Response Dialogue
+  - name: call_response_morphism
+    source: phrases
+    target: phrases
+    description: "Call phrase demands response phrase (dialogue)"
+    constraint: "Response must relate to call (melodic, rhythmic, or harmonic)"
+    intentionality: "Creates conversational musical structure"
+    examples:
+      - "Ascending call (2 bars) → Descending response (2 bars)"
+      - "Rhythmically dense call → Sparse response (contrast)"
+      - "Question-like call (ending on V) → Answer response (ending on I)"
+  
+  # Tension to Resolution
+  - name: tension_resolution_morphism
+    source: tensions
+    target: resolutions
+    description: "Tension inevitably resolves (musical gravity)"
+    constraint: "Dominant seventh must resolve to tonic"
+    intentionality: "Creates expectation and satisfaction"
+    examples:
+      - "V7 → I (perfect cadence)"
+      - "Dissonant note → Chord tone (half-step resolution)"
+      - "Syncopation → Downbeat emphasis (rhythmic resolution)"
+  
+  # Phrase to Form
+  - name: phrase_to_form_morphism
+    source: phrases
+    target: forms
+    description: "Phrases build into form sections"
+    constraint: "Phrases must fit form's bar structure"
+    intentionality: "Creates hierarchical temporal organization"
+    examples:
+      - "8 call-response pairs → AABA form (32 bars)"
+      - "12-bar phrase sequence → Blues form"
+      - "Continuous development → Through-composed form"
+  
+  # Rhythm Contextualizes Phrase
+  - name: rhythm_phrase_morphism
+    source: rhythms
+    target: phrases
+    description: "Rhythmic feel determines phrase character"
+    constraint: "Phrase articulation must match rhythmic context"
+    intentionality: "Ensures stylistic coherence"
+    examples:
+      - "Medium swing → Triplet-based phrases"
+      - "Latin rhythm → Straight 8th note phrases"
+      - "Ballad → Rubato, legato phrases"
+  
+  # Development Through Variation
+  - name: development_morphism
+    source: phrases
+    target: phrases
+    description: "Statement phrase develops into variation"
+    constraint: "Variation maintains recognizable connection to original"
+    intentionality: "Creates continuity through transformation"
+    examples:
+      - "Original statement → Rhythmic diminution (faster)"
+      - "Original statement → Intervallic expansion (wider leaps)"
+      - "Original statement → Harmonic reharmonization (same melody, different chords)"
+  
+  # Form Dictates Tension Placement
+  - name: form_tension_morphism
+    source: forms
+    target: tensions
+    description: "Form structure determines where tensions occur"
+    constraint: "Bridge (B section) typically has highest tension"
+    intentionality: "Creates dramatic arc"
+    examples:
+      - "AABA: Bridge modulates or uses secondary dominants (tension peak)"
+      - "Blues: Bars 9-10 (V-IV) create tension before final resolution"
+      - "Modal: Tension through density/intensity rather than harmony"
+  
+  # Resolution Timing
+  - name: rhythmic_resolution_timing
+    source: rhythms
+    target: resolutions
+    description: "Rhythmic context determines resolution timing"
+    constraint: "Resolutions typically on strong beats"
+    intentionality: "Reinforces resolution through rhythmic emphasis"
+    examples:
+      - "Downbeat resolution (strongest)"
+      - "& of 4 resolution (anticipated, less stable)"
+      - "Final cadence on beat 1 of bar 1"
+
+# ============================================================================
+# CONSTRAINTS (Coherence conditions)
+# ============================================================================
+
+constraints:
+  # Dominant Function
+  - name: dominant_resolution_necessity
+    type: categorical
+    description: "Dominant (V7) tension must resolve to tonic (I)"
+    validation: "Check all V7 chords have subsequent I chord"
+    exceptions:
+      - "Deceptive cadence (V7 → vi) for surprise"
+      - "Modal jazz may avoid functional harmony"
+  
+  # Form Bar Counts
+  - name: form_structure_integrity
+    type: structural
+    description: "Standard forms have canonical bar counts"
+    validation: "AABA = 32 bars, Blues = 12 bars, etc."
+    rationale: "Enables ensemble coordination and listener expectation"
+  
+  # Call-Response Balance
+  - name: dialogue_balance
+    type: temporal
+    description: "Call and response should have roughly equal duration"
+    validation: "Response length ≈ Call length (±25%)"
+    rationale: "Maintains conversational equilibrium"
+  
+  # Rhythmic Coherence
+  - name: swing_consistency
+    type: stylistic
+    description: "Maintain swing feel throughout (or clearly signal changes)"
+    validation: "All phrases use consistent triplet subdivision"
+    rationale: "Genre convention and ensemble cohesion"
+  
+  # Tension Density Limits
+  - name: tension_saturation
+    type: perceptual
+    description: "Excessive dissonance becomes noise, not music"
+    validation: "Minimum 20% consonant material in any 8-bar phrase"
+    rationale: "Perceptual balance between tension and resolution"
+
+# ============================================================================
+# COMMUTATIVE DIAGRAMS (Coherence proofs)
+# ============================================================================
+
+commutative_diagrams:
+  # Phrase → Form → Composition coherence
+  - name: hierarchical_structure_coherence
+    description: "Multiple paths to composition must yield consistent result"
+    diagram: |
+      Phrase ----phrase_to_form----> Form
+        |                              |
+        |                              |
+      development                 form_tension
+        |                              |
+        v                              v
+      Variation ----fits_structure--> Composition
+    
+    coherence: "Phrase → Variation → Form = Phrase → Form → add Variation"
+    validation: "Both paths produce coherent temporal structure"
+  
+  # Tension → Resolution preservation
+  - name: tension_resolution_coherence
+    description: "Tension-resolution morphism preserved through transformations"
+    diagram: |
+      Tension ----resolution----> Resolution
+        |                            |
+        |                            |
+      form_placement            rhythmic_emphasis
+        |                            |
+        v                            v
+      Form -------structure-------> Composition
+    
+    coherence: "Tension → Resolution → Composition = Tension → Form → add Resolution"
+    validation: "Resolution function maintained regardless of path"
+
+# ============================================================================
+# INTENTIONALITY NOTES (Why this structure works)
+# ============================================================================
+
+intentionality:
+  temporal_structure: |
+    Jazz improvisation is fundamentally about time:
+    - Call-response creates dialogue (conversational rhythm)
+    - Tension-resolution creates narrative (expectation → fulfillment)
+    - Forms provide architecture (predictable structure enables freedom)
+    - Rhythms contextualize phrases (swing feel determines character)
+  
+  dialogue_principle: |
+    Call-response is the foundation:
+    - Call establishes question or statement
+    - Response provides answer or continuation
+    - Creates conversational flow (like speech patterns)
+    - Enables multiple soloists to "talk" musically
+  
+  tension_resolution_arc: |
+    Musical gravity drives the music forward:
+    - Tension creates instability (listener seeks resolution)
+    - Resolution provides satisfaction (tension released)
+    - Too much tension = noise, chaos
+    - Too much resolution = boredom, stasis
+    - Balance creates engaging music
+  
+  form_as_container: |
+    Forms are architectural containers:
+    - AABA: Statement, restatement, contrast (bridge), return (satisfying arc)
+    - Blues: 12-bar cycle (predictable, allows variation within structure)
+    - Modal: No harmonic motion (tension through other means - density, register)
+    - Enables ensemble coordination (everyone knows when to change)
+  
+  categorical_structure: |
+    Jazz grammar is categorical:
+    - Types (phrases, tensions, forms) are objects
+    - Morphisms (call-response, tension-resolution) are arrows
+    - Constraints (dominant resolution, form bar counts) enforce coherence
+    - Improvisation is path-finding through the category
+  
+  translation_to_visual: |
+    This olog translates to visual temporal parameters:
+    - Phrases → Visual beats (rhythm of layer appearance/changes)
+    - Tensions → Visual dissonance (contrasting colors, angles)
+    - Resolutions → Visual consonance (aligned, harmonious)
+    - Forms → Visual structure (grid layouts, compositional architecture)
+    - Call-response → Visual dialogue (alternating elements)
+    
+    The layering-visual-vocabulary server can interpret jazz structure:
+    - Call phrase → Layer appears (dominant opacity)
+    - Response phrase → Layer responds (offset, rotated)
+    - Tension → Difference blend mode (maximum contrast)
+    - Resolution → Screen/multiply blend (harmonious integration)
+    - AABA form → 4-layer structure with bridge layer different
+
+# ============================================================================
+# USAGE EXAMPLES
+# ============================================================================
+
+examples:
+  simple_call_response:
+    description: "Basic call-response phrase (8 bars)"
+    structure:
+      call: "Bars 1-4: Ascending phrase ending on V7 (tension)"
+      response: "Bars 5-8: Descending phrase ending on I (resolution)"
+    visual_parameters:
+      - phase: call
+        duration_bars: 4
+        layer_behavior: appear
+        opacity_trajectory: 0.0 → 0.8 (rising)
+        blend: screen (advancing)
+        position: mid
+      - phase: response
+        duration_bars: 4
+        layer_behavior: settle
+        opacity_trajectory: 0.8 → 1.0 (arriving)
+        blend: normal (stable)
+        position: base
+  
+  AABA_form_structure:
+    description: "Standard 32-bar AABA form"
+    structure:
+      A1: "Bars 1-8: Statement (question posed)"
+      A2: "Bars 9-16: Restatement (question repeated)"
+      B: "Bars 17-24: Bridge (tension peak, contrast)"
+      A3: "Bars 25-32: Return (resolution, home)"
+    visual_parameters:
+      - section: A1
+        layers: [base_statement]
+        blend: normal
+        opacity: 0.8
+      - section: A2
+        layers: [base_statement, variation]
+        blend: overlay (texture added)
+        opacity: [0.8, 0.3]
+      - section: B
+        layers: [contrast_layer]
+        blend: difference (maximum contrast)
+        opacity: 0.9
+        position: top
+      - section: A3
+        layers: [base_statement, resolution]
+        blend: multiply (integrated)
+        opacity: [1.0, 0.6]
+  
+  blues_twelve_bar:
+    description: "12-bar blues progression"
+    structure:
+      bars_1_4: "I chord (home, stable)"
+      bars_5_6: "IV chord (mild tension)"
+      bars_7_8: "I chord (return to stability)"
+      bars_9_10: "V-IV (tension peak)"
+      bars_11_12: "I chord (resolution)"
+    visual_parameters:
+      - section: bars_1_4
+        layer: tonic_foundation
+        blend: normal
+        opacity: 1.0
+        position: base
+      - section: bars_5_6
+        layer: subdominant_variation
+        blend: overlay
+        opacity: 0.5
+        position: mid
+      - section: bars_9_10
+        layer: dominant_tension
+        blend: screen (advancing)
+        opacity: 0.8
+        position: top
+      - section: bars_11_12
+        layer: resolution_return
+        blend: multiply (settling)
+        opacity: 1.0
+        position: base
+
+# ============================================================================
+# COMPOSITION WITH OTHER OLOGS
+# ============================================================================
+
+composition_compatibility:
+  # Can compose with heraldic blazonry
+  heraldic_blazonry:
+    connecting_types:
+      - jazz_forms: "Map to heraldry_compositions (AABA = quartered shield)"
+      - jazz_phrases: "Map to heraldry_ordinaries (call = pale, response = fess)"
+      - jazz_tensions: "Map to heraldry_charges (dissonance = dynamic charge placement)"
+    composition_mode: sequential
+    integration_strategy: merge
+    intentionality: "Heraldic structure animated by jazz temporal dynamics"
+    example: "Quarterly shield with call-response phrasing in quadrants"
+  
+  # Can compose with layering vocabulary
+  layering_visual_vocabulary:
+    connecting_types:
+      - jazz_phrases: "Map to layer appearance/disappearance timing"
+      - jazz_tensions: "Map to blend modes (dissonance = difference, consonance = normal)"
+      - jazz_resolutions: "Map to opacity arrivals (resolution = opaque)"
+      - jazz_forms: "Map to layer stack structure (AABA = 4-layer pattern)"
+    composition_mode: sequential
+    integration_strategy: first_wins
+    intentionality: "Jazz temporal structure controls layer timing and blending"
+    example: "Call phrase → layer appears with screen blend; Response → multiply blend settles"
+  
+  # Can compose with grid composition
+  grid_composition:
+    connecting_types:
+      - jazz_forms: "Map to grid structures (AABA = 4-quadrant grid)"
+      - jazz_phrases: "Map to grid subdivisions (call-response = left-right division)"
+    composition_mode: parallel
+    integration_strategy: merge
+    intentionality: "Jazz temporal rhythm organizes spatial grid"
+    example: "12-bar blues as 3x4 grid (4 bars per row)"

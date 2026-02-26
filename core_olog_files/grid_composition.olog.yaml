@@ -1,0 +1,128 @@
+# GRID COMPOSITION OLOG - Layer 1: Categorical Structure
+
+metadata:
+  domain_name: grid_composition
+  olog_type: spatial_organization
+  version: "1.0"
+  expert_domain: graphic_design_layout
+  created: 2024-12-08
+  description: "Grid layout systems with ratios, subdivisions, alignments, modules"
+
+types:
+  ratios:
+    description: "Proportional systems for layout"
+    members:
+      - golden: "1:1.618 (phi, natural harmony)"
+      - thirds: "1:1:1 (rule of thirds)"
+      - fifths: "2:3 (classic photography)"
+      - square: "1:1 (balanced, static)"
+      - diagonal: "1:√2 (A-series paper)"
+      - fibonacci: "1, 1, 2, 3, 5, 8, 13... (natural growth)"
+  
+  subdivisions:
+    description: "How space is divided"
+    members:
+      - columns: "Vertical divisions (2, 3, 4, 12 column grids)"
+      - rows: "Horizontal divisions (baseline grid)"
+      - modules: "Rectangular units (gutters between)"
+      - margins: "Outer safe zones"
+      - gutters: "Space between modules"
+  
+  alignments:
+    description: "How elements relate to grid"
+    members:
+      - grid_aligned: "Elements snap to grid lines"
+      - baseline_aligned: "Text aligns to horizontal baseline"
+      - centered: "Elements centered in modules"
+      - edge_aligned: "Elements align to module edges"
+      - spanning: "Elements span multiple modules"
+  
+  modules:
+    description: "Basic grid units"
+    members:
+      - square_module: "1:1 unit"
+      - rectangular_module: "2:1 or 1:2 unit"
+      - golden_module: "1:1.618 unit"
+      - irregular_module: "Asymmetric unit"
+  
+  hierarchies:
+    description: "Importance established through grid"
+    members:
+      - dominant_mass: "Large element spans many modules"
+      - subordinate_detail: "Small elements in single module"
+      - rhythm_repetition: "Regular module pattern"
+      - accent_break: "Single element breaks grid (emphasis)"
+
+morphisms:
+  - name: ratio_to_subdivision
+    source: ratios
+    target: subdivisions
+    description: "Ratio determines subdivision structure"
+    intentionality: "Golden ratio → 1.618:1 column widths, Thirds → 3 equal columns"
+  
+  - name: subdivision_to_module
+    source: subdivisions
+    target: modules
+    description: "Subdivisions create modules"
+    intentionality: "12 columns with gutters → rectangular modules"
+  
+  - name: module_to_hierarchy
+    source: modules
+    target: hierarchies
+    description: "Module size/placement establishes hierarchy"
+    intentionality: "Large spanning modules = dominant, Single modules = subordinate"
+  
+  - name: alignment_to_coherence
+    source: alignments
+    target: hierarchies
+    description: "Consistent alignment creates visual coherence"
+    intentionality: "Grid alignment = organized, Break grid = emphasis"
+
+constraints:
+  - name: gutter_consistency
+    type: structural
+    description: "Gutters should be consistent throughout grid"
+  
+  - name: margin_breathing_room
+    type: perceptual
+    description: "Margins should be 5-10% of canvas for breathing room"
+  
+  - name: module_aspect_ratios
+    type: aesthetic
+    description: "Module proportions should follow established ratios"
+
+intentionality:
+  organizational_function: |
+    Grids organize space hierarchically:
+    - Ratios establish proportional harmony
+    - Subdivisions create zones
+    - Modules provide placeholders for content
+    - Alignment creates coherence
+    - Breaking grid creates emphasis
+  
+  perceptual_principles: |
+    Grid reflects reading/scanning patterns:
+    - Western: Left-to-right, top-to-bottom
+    - F-pattern: Eyes scan in F shape (web)
+    - Z-pattern: Eyes scan diagonally (print)
+    - Gutters prevent crowding (gestalt spacing)
+  
+  translation_to_visual: |
+    Ratios → Canvas proportions + subdivision sizes
+    Subdivisions → Column/row counts
+    Modules → Rectangular regions for content placement
+    Alignments → Snap-to-grid behavior
+    Hierarchies → Element sizing + positioning
+
+composition_compatibility:
+  cropping_vocabulary:
+    connecting_types: [ratios → aspect_ratios, subdivisions → placements]
+    intentionality: "Grid structure determines crop boundaries"
+  
+  layering_visual_vocabulary:
+    connecting_types: [hierarchies → stack_positions, modules → layer_regions]
+    intentionality: "Grid hierarchy maps to layer z-ordering"
+  
+  jazz_improvisation:
+    connecting_types: [subdivisions → phrase_structure, modules → bar_counts]
+    intentionality: "Grid modules as temporal beats (4x4 grid = 16-bar form)"

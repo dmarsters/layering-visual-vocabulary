@@ -1,0 +1,561 @@
+# LAYERING VISUAL VOCABULARY - LAYER 1: CATEGORICAL STRUCTURE
+# Domain: Visual layering, compositing, transparency, and spatial depth
+# Purpose: Translate domain-specific layering vocabulary into visual parameters
+# Framework: Category theory with olog (ontology log) specification
+
+layering_olog:
+  metadata:
+    version: "1.0.0"
+    domain: "visual_layering_composition"
+    purpose: "Master compositor for multi-domain aesthetic integration"
+    compositional_role: "Orchestrates outputs from other Lushy domain servers"
+    
+  # TYPES (Objects in the category)
+  types:
+    
+    # Opacity Ranges - How much layer reveals/conceals
+    opacity_ranges:
+      ghost_layer:
+        range: [0.05, 0.15]
+        semantic_role: "whisper context"
+        perceptual_effect: "barely visible reference"
+        use_cases: ["watermarks", "subtle texture", "atmospheric depth"]
+        
+      reference_layer:
+        range: [0.25, 0.40]
+        semantic_role: "show foundation"
+        perceptual_effect: "present but non-competing"
+        use_cases: ["construction guides", "site context", "historical overlay"]
+        
+      dialogue_layer:
+        range: [0.50, 0.60]
+        semantic_role: "co-equal conversation"
+        perceptual_effect: "balanced interchange"
+        use_cases: ["double exposure", "comparative analysis", "temporal blend"]
+        
+      dominant_layer:
+        range: [0.70, 0.85]
+        semantic_role: "primary content"
+        perceptual_effect: "clearly readable hierarchy"
+        use_cases: ["key information", "subject matter", "focal emphasis"]
+        
+      opaque_layer:
+        range: [0.90, 1.00]
+        semantic_role: "complete coverage"
+        perceptual_effect: "blocks substrate entirely"
+        use_cases: ["base imagery", "solid backgrounds", "final overlays"]
+    
+    # Blend Modes - How layers interact mathematically
+    blend_modes:
+      multiply:
+        mathematical_operation: "A × B"
+        visual_physics: "light_absorption"
+        depth_effect: "recedes_spatially"
+        semantic_meaning: "shadow_logic"
+        color_behavior: "darkens"
+        use_cases: ["shadows", "depth", "aged_patina", "watercolor_overlay"]
+        
+      screen:
+        mathematical_operation: "1 - ((1-A) × (1-B))"
+        visual_physics: "light_emission"
+        depth_effect: "advances_spatially"
+        semantic_meaning: "glow_logic"
+        color_behavior: "lightens"
+        use_cases: ["highlights", "atmospheric_light", "lens_flare", "ethereal_effects"]
+        
+      overlay:
+        mathematical_operation: "conditional multiply/screen"
+        visual_physics: "surface_quality"
+        depth_effect: "maintains_plane"
+        semantic_meaning: "texture_logic"
+        color_behavior: "contrast_enhance"
+        use_cases: ["paper_texture", "fabric_weave", "grain", "material_quality"]
+        
+      difference:
+        mathematical_operation: "|A - B|"
+        visual_physics: "contrast_inversion"
+        depth_effect: "flattens_ambiguously"
+        semantic_meaning: "disruption_logic"
+        color_behavior: "inverts_selectively"
+        use_cases: ["psychedelic_effects", "data_visualization_diff", "glitch_aesthetic"]
+        
+      normal:
+        mathematical_operation: "A over B (alpha compositing)"
+        visual_physics: "physical_stacking"
+        depth_effect: "clear_hierarchy"
+        semantic_meaning: "straightforward_overlay"
+        color_behavior: "preserves_source"
+        use_cases: ["clean_layering", "paper_collage", "digital_cutout"]
+        
+      color_burn:
+        mathematical_operation: "1 - ((1-B)/A)"
+        visual_physics: "intense_darkening"
+        depth_effect: "deep_recession"
+        semantic_meaning: "dramatic_shadow"
+        color_behavior: "saturated_darks"
+        use_cases: ["noir_aesthetics", "heavy_contrast", "printmaking_effects"]
+        
+      color_dodge:
+        mathematical_operation: "B / (1-A)"
+        visual_physics: "intense_lightening"
+        depth_effect: "strong_advancement"
+        semantic_meaning: "dramatic_highlight"
+        color_behavior: "saturated_lights"
+        use_cases: ["neon_glow", "magic_effects", "light_painting"]
+    
+    # Stack Position - Vertical ordering of layers
+    stack_positions:
+      atmospheric:
+        z_index: 0
+        narrative_role: "environmental_context"
+        perceptual_priority: "lowest"
+        reading_order: "last_perceived"
+        typical_opacity: [0.05, 0.30]
+        use_cases: ["ambient_fog", "background_wash", "environmental_tint"]
+        
+      base:
+        z_index: 1
+        narrative_role: "foundation"
+        perceptual_priority: "substrate"
+        reading_order: "contextual_ground"
+        typical_opacity: [0.60, 1.00]
+        use_cases: ["primary_imagery", "canvas", "map_base"]
+        
+      mid:
+        z_index: 2
+        narrative_role: "supporting_content"
+        perceptual_priority: "medium"
+        reading_order: "secondary_reading"
+        typical_opacity: [0.30, 0.80]
+        use_cases: ["secondary_information", "contextual_overlay", "thematic_layer"]
+        
+      top:
+        z_index: 3
+        narrative_role: "primary_emphasis"
+        perceptual_priority: "highest"
+        reading_order: "first_perceived"
+        typical_opacity: [0.70, 1.00]
+        use_cases: ["key_information", "focal_subject", "final_annotation"]
+        
+      floating:
+        z_index: 4
+        narrative_role: "meta_information"
+        perceptual_priority: "interface_level"
+        reading_order: "outside_composition"
+        typical_opacity: [0.80, 1.00]
+        use_cases: ["labels", "legends", "interface_elements", "credits"]
+    
+    # Mask Treatments - Edge quality and reveal strategy
+    mask_treatments:
+      hard_edge:
+        edge_type: "sharp_cutoff"
+        feather_radius: 0
+        perceptual_quality: "discrete_boundary"
+        semantic_meaning: "definite_separation"
+        use_cases: ["geometric_shapes", "clean_cutouts", "graphic_design", "technical_diagrams"]
+        
+      soft_feather:
+        edge_type: "gradual_transition"
+        feather_radius: [10, 50]  # pixels
+        perceptual_quality: "organic_blend"
+        semantic_meaning: "natural_integration"
+        use_cases: ["photographic_compositing", "atmospheric_effects", "vignettes"]
+        
+      gradient_reveal:
+        edge_type: "directional_fade"
+        feather_radius: [50, 200]  # pixels
+        perceptual_quality: "spatial_progression"
+        semantic_meaning: "narrative_transition"
+        use_cases: ["time_passage", "depth_fog", "spotlight_effects", "focus_falloff"]
+        
+      textural_mask:
+        edge_type: "irregular_organic"
+        feather_radius: "varies_by_texture"
+        perceptual_quality: "material_quality"
+        semantic_meaning: "surface_character"
+        use_cases: ["paper_tear", "brush_strokes", "grunge_effects", "natural_materials"]
+        
+      data_driven:
+        edge_type: "value_threshold"
+        feather_radius: "parameter_controlled"
+        perceptual_quality: "information_based"
+        semantic_meaning: "logical_separation"
+        use_cases: ["luminosity_masks", "color_range", "depth_maps", "selection_refinement"]
+    
+    # Layer Relationships - Spatial/temporal connections between layers
+    layer_relationships:
+      aligned:
+        spatial_offset: [0, 0]
+        transformation: "identity"
+        semantic_meaning: "perfect_registration"
+        use_cases: ["color_separations", "channel_adjustments", "precise_overlay"]
+        
+      offset:
+        spatial_offset: "variable"
+        transformation: "translation"
+        semantic_meaning: "deliberate_misregistration"
+        use_cases: ["drop_shadow", "chromatic_aberration", "3D_anaglyph", "depth_suggestion"]
+        
+      rotated:
+        spatial_offset: "origin_dependent"
+        transformation: "rotation_matrix"
+        semantic_meaning: "dynamic_tension"
+        use_cases: ["disrupted_horizon", "energy_diagonal", "cubist_perspective"]
+        
+      scaled:
+        spatial_offset: "origin_dependent"
+        transformation: "scale_matrix"
+        semantic_meaning: "hierarchical_emphasis"
+        use_cases: ["zoom_detail", "size_hierarchy", "scale_variation"]
+        
+      temporal_sequence:
+        spatial_offset: "time_dependent"
+        transformation: "animated_progression"
+        semantic_meaning: "narrative_flow"
+        use_cases: ["motion_blur", "time_stack", "sequential_exposure"]
+  
+  # MORPHISMS (Arrows/relationships between types)
+  morphisms:
+    
+    # Opacity affects visual hierarchy
+    opacity_to_hierarchy:
+      domain: opacity_ranges
+      codomain: visual_weight
+      constraint: "higher_opacity_increases_hierarchy"
+      mathematical_form: "monotonic_increasing"
+      intentionality: "Viewers naturally attend to more opaque elements first"
+      examples:
+        - "Ghost layer (10%) → background awareness"
+        - "Opaque layer (100%) → primary focus"
+    
+    # Blend mode determines spatial depth perception
+    blend_to_depth:
+      domain: blend_modes
+      codomain: spatial_depth
+      constraint: "multiply_recedes_screen_advances"
+      mathematical_form: "perceptual_mapping"
+      intentionality: "Darkening mimics shadow (recedes), lightening mimics glow (advances)"
+      examples:
+        - "Multiply → pushed back in space"
+        - "Screen → pulled forward in space"
+        - "Normal → maintains source depth"
+    
+    # Stack position creates narrative sequence
+    stack_to_narrative:
+      domain: stack_positions
+      codomain: reading_order
+      constraint: "top_layers_read_first_in_western_culture"
+      mathematical_form: "ordinal_mapping"
+      intentionality: "Vertical stack order becomes temporal reading sequence"
+      examples:
+        - "Atmospheric (z=0) → contextual awareness last"
+        - "Floating (z=4) → meta-information read first"
+    
+    # Mask treatment defines reveal strategy
+    mask_to_reveal:
+      domain: mask_treatments
+      codomain: transition_quality
+      constraint: "hard_edges_discrete_soft_edges_continuous"
+      mathematical_form: "edge_function"
+      intentionality: "Edge quality communicates intention of layer relationship"
+      examples:
+        - "Hard edge → deliberate separation"
+        - "Soft feather → natural integration"
+        - "Gradient → directional narrative"
+    
+    # Layer relationship affects compositional coherence
+    relationship_to_coherence:
+      domain: layer_relationships
+      codomain: compositional_unity
+      constraint: "aligned_preserves_offset_disrupts"
+      mathematical_form: "transformation_impact"
+      intentionality: "Spatial relationships signal intentional vs accidental composition"
+      examples:
+        - "Aligned → unified single image"
+        - "Offset → deliberate fragmentation"
+        - "Rotated → dynamic energy"
+    
+    # Opacity and blend mode interact
+    opacity_blend_interaction:
+      domain: [opacity_ranges, blend_modes]
+      codomain: effective_visibility
+      constraint: "compound_effect_nonlinear"
+      mathematical_form: "multiplicative_interaction"
+      intentionality: "Low opacity multiply behaves differently than low opacity screen"
+      examples:
+        - "30% multiply → subtle shadow"
+        - "30% screen → gentle glow"
+        - "30% normal → transparent overlay"
+    
+    # Stack position and opacity combine for depth
+    stack_opacity_to_depth:
+      domain: [stack_positions, opacity_ranges]
+      codomain: perceived_depth
+      constraint: "atmospheric_perspective_principle"
+      mathematical_form: "depth_cue_combination"
+      intentionality: "Lower stack + lower opacity = farther perceived distance"
+      examples:
+        - "Atmospheric position + ghost opacity → distant background"
+        - "Top position + opaque → immediate foreground"
+    
+    # Mask treatment and blend mode create material quality
+    mask_blend_to_material:
+      domain: [mask_treatments, blend_modes]
+      codomain: surface_quality
+      constraint: "edge_and_interaction_define_materiality"
+      mathematical_form: "perceptual_combination"
+      intentionality: "Rough mask + multiply = aged paper, soft mask + screen = atmospheric light"
+      examples:
+        - "Textural mask + multiply → weathered surface"
+        - "Gradient mask + screen → volumetric light"
+        - "Hard edge + normal → cut paper collage"
+
+  # COMPOSITIONAL PATTERNS - Common layer stack configurations
+  compositional_patterns:
+    
+    architectural_site_analysis:
+      stack_configuration:
+        - position: base
+          content: "aerial_photograph"
+          opacity: 0.60
+          blend: normal
+          mask: soft_feather
+        - position: mid
+          content: "property_boundaries"
+          opacity: 0.70
+          blend: multiply
+          mask: hard_edge
+        - position: top
+          content: "program_zones"
+          opacity: 0.50
+          blend: screen
+          mask: gradient_reveal
+        - position: floating
+          content: "labels_and_annotations"
+          opacity: 1.00
+          blend: normal
+          mask: hard_edge
+      intentionality: "Show existing conditions with proposed program overlay"
+      domain_vocabulary: "architect"
+    
+    printmaking_overprint:
+      stack_configuration:
+        - position: base
+          content: "key_plate"
+          opacity: 1.00
+          blend: normal
+          mask: hard_edge
+        - position: mid
+          content: "color_layer_1"
+          opacity: 0.40
+          blend: multiply
+          mask: textural_mask
+        - position: top
+          content: "color_layer_2"
+          opacity: 0.30
+          blend: multiply
+          mask: textural_mask
+      intentionality: "Traditional registration-based color separation"
+      domain_vocabulary: "printmaker"
+    
+    cartographic_thematic_overlay:
+      stack_configuration:
+        - position: atmospheric
+          content: "terrain_hillshade"
+          opacity: 0.15
+          blend: multiply
+          mask: soft_feather
+        - position: base
+          content: "base_map"
+          opacity: 0.80
+          blend: normal
+          mask: hard_edge
+        - position: mid
+          content: "thematic_data"
+          opacity: 0.60
+          blend: screen
+          mask: data_driven
+        - position: floating
+          content: "legend_and_scale"
+          opacity: 1.00
+          blend: normal
+          mask: hard_edge
+      intentionality: "Present data with geographic context"
+      domain_vocabulary: "cartographer"
+    
+    photographic_double_exposure:
+      stack_configuration:
+        - position: base
+          content: "primary_subject"
+          opacity: 0.70
+          blend: normal
+          mask: soft_feather
+        - position: mid
+          content: "secondary_subject"
+          opacity: 0.50
+          blend: screen
+          mask: gradient_reveal
+      intentionality: "Create temporal/spatial superposition"
+      domain_vocabulary: "photographer"
+    
+    collage_fragmentation:
+      stack_configuration:
+        - position: base
+          content: "background_layer"
+          opacity: 0.60
+          blend: normal
+          mask: textural_mask
+        - position: mid
+          content: "fragment_1"
+          opacity: 0.85
+          blend: normal
+          mask: hard_edge
+          relationship: rotated
+        - position: mid
+          content: "fragment_2"
+          opacity: 0.85
+          blend: multiply
+          mask: hard_edge
+          relationship: offset
+        - position: top
+          content: "fragment_3"
+          opacity: 1.00
+          blend: normal
+          mask: textural_mask
+          relationship: scaled
+      intentionality: "Deliberate disruption and juxtaposition"
+      domain_vocabulary: "collage_artist"
+    
+    motion_design_comp_stack:
+      stack_configuration:
+        - position: atmospheric
+          content: "background_plate"
+          opacity: 1.00
+          blend: normal
+          mask: soft_feather
+        - position: base
+          content: "mid_ground_elements"
+          opacity: 0.80
+          blend: normal
+          mask: soft_feather
+        - position: mid
+          content: "hero_element"
+          opacity: 1.00
+          blend: normal
+          mask: data_driven
+        - position: top
+          content: "light_effects"
+          opacity: 0.60
+          blend: screen
+          mask: gradient_reveal
+        - position: floating
+          content: "interface_elements"
+          opacity: 0.90
+          blend: normal
+          mask: hard_edge
+      intentionality: "Depth-based compositing with atmospheric perspective"
+      domain_vocabulary: "motion_designer"
+
+  # INTEGRATION WITH OTHER LUSHY SERVERS
+  functor_composition:
+    
+    layering_as_compositor:
+      description: "Layering server orchestrates outputs from other domain servers"
+      accepts_inputs_from:
+        - heraldic_blazonry
+        - jazz_improvisation
+        - grid_composition
+        - cropping_vocabulary
+        - cocktail_aesthetics
+        - pottery_glazing
+        - japanese_garden_design
+        - sitcom_character_styles
+      output_format: "unified_layer_stack"
+      
+    composition_orders:
+      coherent_flow:
+        sequence: "Cropping → Grid → Layering"
+        intentionality: "Establish boundaries, organize within, then stack"
+        result: "unified_coherent_composition"
+        
+      collage_flow:
+        sequence: "Grid → Cropping → Layering"
+        intentionality: "Organize, fragment, then stack pieces"
+        result: "fragmented_collage_composition"
+        
+      depth_flow:
+        sequence: "Layering → Cropping → Grid"
+        intentionality: "Establish depth, crop for focus, organize final"
+        result: "depth_focused_composition"
+
+  # CONSTRAINTS AND VALIDATION
+  constraints:
+    
+    opacity_bounds:
+      rule: "0.0 ≤ opacity ≤ 1.0"
+      enforcement: "hard_constraint"
+      
+    stack_ordering:
+      rule: "z_index must be unique per layer"
+      enforcement: "soft_constraint_with_warning"
+      
+    blend_compatibility:
+      rule: "certain_blends_require_minimum_opacity"
+      enforcement: "contextual_validation"
+      examples:
+        - "Difference blend at 5% opacity is imperceptible"
+        - "Screen blend requires sufficient luminance difference"
+        
+    mask_resolution:
+      rule: "feather_radius_scales_with_image_resolution"
+      enforcement: "adaptive_parameter"
+      
+    layer_count:
+      rule: "2 ≤ layer_count ≤ 20 (practical limit)"
+      enforcement: "soft_constraint_with_warning"
+      rationale: "Too few = no layering benefit, too many = visual chaos"
+
+  # DOMAIN VOCABULARY MAPPINGS
+  domain_vocabularies:
+    
+    architect:
+      terms:
+        "site_context": {opacity: 0.40, blend: "multiply", position: "base"}
+        "program_overlay": {opacity: 0.60, blend: "screen", position: "mid"}
+        "circulation_diagram": {opacity: 0.80, blend: "normal", position: "top", mask: "hard_edge"}
+        "contextual_fade": {opacity: 0.30, blend: "multiply", mask: "gradient_reveal"}
+        
+    printmaker:
+      terms:
+        "key_plate": {opacity: 1.00, blend: "normal", position: "base", mask: "hard_edge"}
+        "overprint": {opacity: 0.40, blend: "multiply", position: "mid", mask: "textural_mask"}
+        "ghost_impression": {opacity: 0.15, blend: "multiply", position: "atmospheric"}
+        "registration_mark": {opacity: 1.00, blend: "difference", position: "floating"}
+        
+    cartographer:
+      terms:
+        "base_map": {opacity: 0.80, blend: "normal", position: "base"}
+        "thematic_overlay": {opacity: 0.60, blend: "screen", position: "mid", mask: "data_driven"}
+        "hillshade": {opacity: 0.20, blend: "multiply", position: "atmospheric"}
+        "annotation_layer": {opacity: 1.00, blend: "normal", position: "floating"}
+        
+    photographer:
+      terms:
+        "double_exposure": {opacity: 0.50, blend: "screen", position: "mid"}
+        "texture_overlay": {opacity: 0.30, blend: "overlay", position: "top", mask: "textural_mask"}
+        "vignette": {opacity: 0.40, blend: "multiply", position: "top", mask: "gradient_reveal"}
+        "light_leak": {opacity: 0.60, blend: "screen", position: "mid", mask: "soft_feather"}
+        
+    motion_designer:
+      terms:
+        "comp_stack": {description: "full_depth_hierarchy"}
+        "hold_out_matte": {opacity: 1.00, blend: "normal", mask: "data_driven"}
+        "atmospheric_pass": {opacity: 0.25, blend: "screen", position: "atmospheric"}
+        "beauty_pass": {opacity: 1.00, blend: "normal", position: "base"}
+        
+    collage_artist:
+      terms:
+        "tissue_transparency": {opacity: 0.35, blend: "normal", mask: "textural_mask"}
+        "weighted_overlap": {opacity: 0.80, blend: "multiply", relationship: "offset"}
+        "reveal_strategy": {mask: "gradient_reveal"}
+        "paper_cutout": {opacity: 1.00, blend: "normal", mask: "hard_edge"}

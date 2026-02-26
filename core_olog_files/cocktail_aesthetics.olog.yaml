@@ -1,0 +1,102 @@
+# COCKTAIL AESTHETICS OLOG - Layer 1: Categorical Structure
+
+metadata:
+  domain_name: cocktail_aesthetics
+  olog_type: visual_aesthetic
+  version: "1.0"
+  expert_domain: mixology
+  created: 2024-12-08
+  description: "Cocktail visual profiles with color, clarity, texture, garnishes"
+
+types:
+  colors:
+    members:
+      - clear: "Transparent (vodka, gin base)"
+      - amber: "Golden to brown (whiskey, rum, aged spirits)"
+      - red: "Crimson to ruby (negroni, blood & sand)"
+      - green: "Chartreuse, mint, absinthe"
+      - pink: "Rosé, berry-based"
+      - purple: "Violet, butterfly pea"
+      - orange: "Aperol, campari, citrus"
+  
+  clarities:
+    members:
+      - crystal: "Perfectly clear (stirred martini)"
+      - translucent: "Light passes through (shaken citrus)"
+      - cloudy: "Opaque suspension (tiki drinks)"
+      - layered: "Distinct strata (pousse-café)"
+      - frosted: "Ice crystals visible (frozen)"
+  
+  textures:
+    members:
+      - silky: "Smooth, emulsified (shaken)"
+      - viscous: "Syrupy, heavy (liqueur-forward)"
+      - effervescent: "Bubbles (champagne, soda)"
+      - foamy: "Egg white crown"
+      - crushed_ice: "Granular, slushy"
+  
+  garnishes:
+    members:
+      - citrus_twist: "Oil expressed, peel visible"
+      - citrus_wheel: "Thin slice on rim"
+      - herb_sprig: "Mint, rosemary, thyme"
+      - fruit_skewer: "Cherries, pineapple, berries"
+      - edible_flower: "Orchid, pansy, nasturtium"
+  
+  glassware:
+    members:
+      - coupe: "Wide, shallow bowl (elegant)"
+      - martini: "V-shaped, stemmed (classic)"
+      - rocks: "Short, wide tumbler (spirit-forward)"
+      - highball: "Tall, narrow cylinder (long drinks)"
+      - tiki_mug: "Ceramic, sculptural (tropical)"
+
+morphisms:
+  - name: color_to_base_spirit
+    source: colors
+    target: clarities
+    description: "Base spirit determines color range"
+    intentionality: "Clear spirits → crystal/translucent, Dark spirits → amber"
+  
+  - name: texture_from_technique
+    source: textures
+    target: clarities
+    description: "Mixing technique affects texture and clarity"
+    intentionality: "Shaken → cloudy/foamy, Stirred → crystal, Blended → crushed_ice"
+  
+  - name: garnish_complements_color
+    source: garnishes
+    target: colors
+    description: "Garnish color harmonizes or contrasts with drink"
+    intentionality: "Green garnish on red drink (complementary), Citrus on amber (analogous)"
+
+constraints:
+  - name: color_harmony
+    type: aesthetic
+    description: "Garnish should harmonize or deliberately contrast with drink color"
+  
+  - name: texture_stability
+    type: physical
+    description: "Foam/froth dissipates over time (~5-10 minutes)"
+
+intentionality:
+  visual_appeal: |
+    Color: First attraction (aperol spritz orange, aviation purple)
+    Clarity: Communicates quality (crystal = precision, cloudy = fresh ingredients)
+    Texture: Indicates mouthfeel (effervescent = refreshing, viscous = rich)
+    Garnish: Aromatic preview + visual focal point
+  
+  translation_to_visual: |
+    Colors → RGB hex values + layer base
+    Clarity → Opacity + mask treatment (crystal = hard edge, cloudy = soft feather)
+    Texture → Surface treatment (effervescent = textural mask with bubbles)
+    Garnish → Top layer accent (100% opacity, hard edge)
+
+composition_compatibility:
+  pottery_glazing:
+    connecting_types: [colors, textures]
+    intentionality: "Cocktail color theory + glaze surface effects"
+  
+  layering_visual_vocabulary:
+    connecting_types: [clarities → opacity, textures → mask_treatments]
+    intentionality: "Cocktail visual properties → layer specifications"
