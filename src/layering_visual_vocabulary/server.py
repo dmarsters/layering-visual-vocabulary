@@ -2308,6 +2308,996 @@ def _generate_ae_transition_extendscript(
 
 
 # ============================================================================
+# PHASE 2.6 — RHYTHMIC PRESET INFRASTRUCTURE
+# ============================================================================
+#
+# 5D Morphospace for Layering Visual Vocabulary
+# =============================================
+# The five normalized parameters capture the full aesthetic span of layer
+# stack composition, from static printmaking registration to kinetic
+# cinematic parallax:
+#
+#   opacity_register   — 0.0=ghost (5–15%), 1.0=opaque (90–100%)
+#   blend_depth        — 0.0=multiply/recessive, 1.0=screen/advancing
+#   mask_porosity      — 0.0=hard mathematical edge, 1.0=maximum gradient feather
+#   stack_density      — 0.0=sparse (2 layers), 1.0=dense (5+ depth layers)
+#   temporal_motion    — 0.0=static registered, 1.0=maximum parallax differential
+#
+# Period design rationale:
+#   11  — fills gap 10–12 (microscopy↔diatom/heraldic; unique layering signature)
+#   23  — fills gap 22–24 (catastrophe/heraldic/fractal↔microscopy; new gap-filler)
+#   20  — shared with microscopy+catastrophe+diatom for strong 4-domain LCM sync
+#   28  — reinforces composite beat mechanism (60 − 2×16); tests attractor strengthening
+#   40  — engages dominant 16-domain catalog hub (903 occurrences); major resonance
+
+LAYERING_PARAMETER_NAMES = [
+    "opacity_register",
+    "blend_depth",
+    "mask_porosity",
+    "stack_density",
+    "temporal_motion",
+]
+
+# Six canonical states anchoring the layering morphospace
+LAYERING_CANONICAL_STATES = {
+    "monochrome_print": {
+        # Printmaker registration: hard edges, multiply recessive, mid opacity,
+        # dense plates, static
+        "opacity_register": 0.40,
+        "blend_depth": 0.15,
+        "mask_porosity": 0.10,
+        "stack_density": 0.65,
+        "temporal_motion": 0.05,
+    },
+    "double_exposure": {
+        # Photographic dialogue: soft feather, screen advancing, 50% register,
+        # two-layer weight, slight camera drift
+        "opacity_register": 0.55,
+        "blend_depth": 0.85,
+        "mask_porosity": 0.55,
+        "stack_density": 0.40,
+        "temporal_motion": 0.20,
+    },
+    "architectural_diagram": {
+        # Precise overlay: gradient reveal, normal blend, reference opacity,
+        # sparse clear hierarchy, static
+        "opacity_register": 0.35,
+        "blend_depth": 0.50,
+        "mask_porosity": 0.40,
+        "stack_density": 0.30,
+        "temporal_motion": 0.05,
+    },
+    "parallax_cinematic": {
+        # Full-depth motion: two-pass alpha, mixed screen/normal,
+        # dominant opacity, five depth layers, high parallax differential
+        "opacity_register": 0.75,
+        "blend_depth": 0.60,
+        "mask_porosity": 0.75,
+        "stack_density": 0.85,
+        "temporal_motion": 0.90,
+    },
+    "collage_flat": {
+        # Bold cutouts: hard edge, normal blend, opaque elements,
+        # medium density, mostly static
+        "opacity_register": 0.95,
+        "blend_depth": 0.50,
+        "mask_porosity": 0.05,
+        "stack_density": 0.55,
+        "temporal_motion": 0.10,
+    },
+    "atmospheric_veil": {
+        # Ghost layering: gradient/soft feather, screen/overlay advancing,
+        # ghost register, sparse, gentle drift
+        "opacity_register": 0.10,
+        "blend_depth": 0.75,
+        "mask_porosity": 0.85,
+        "stack_density": 0.25,
+        "temporal_motion": 0.45,
+    },
+}
+
+# Five rhythmic presets with strategically designed periods
+LAYERING_RHYTHMIC_PRESETS = {
+    "opacity_drift": {
+        "state_a": "atmospheric_veil",
+        "state_b": "double_exposure",
+        "pattern": "sinusoidal",
+        "num_cycles": 4,
+        "steps_per_cycle": 11,
+        "period": 11,
+        "description": "Ghost opacity breathing toward dialogue register — "
+                        "subliminal veil building to equal-weight photographic blend",
+        "period_rationale": "Gap-filler 10–12; unique layering signature between "
+                            "microscopy(10) and diatom/heraldic(12)",
+    },
+    "register_shift": {
+        "state_a": "monochrome_print",
+        "state_b": "architectural_diagram",
+        "pattern": "triangular",
+        "num_cycles": 3,
+        "steps_per_cycle": 23,
+        "period": 23,
+        "description": "Printmaker multiply precision oscillating to architectural "
+                        "gradient clarity — ink registration sliding to program overlay",
+        "period_rationale": "Gap-filler 22–24; between catastrophe/heraldic/fractal(22) "
+                            "and microscopy focus_sweep(24)",
+    },
+    "depth_pulse": {
+        "state_a": "architectural_diagram",
+        "state_b": "parallax_cinematic",
+        "pattern": "sinusoidal",
+        "num_cycles": 3,
+        "steps_per_cycle": 20,
+        "period": 20,
+        "description": "Static diagram ascending to full cinematic parallax depth — "
+                        "reference layer hierarchy growing into differential motion",
+        "period_rationale": "4-domain shared sync: microscopy(20) + catastrophe(20) + "
+                            "diatom(20); enables strong three-domain LCM lock",
+    },
+    "blend_oscillation": {
+        "state_a": "double_exposure",
+        "state_b": "collage_flat",
+        "pattern": "sinusoidal",
+        "num_cycles": 4,
+        "steps_per_cycle": 28,
+        "period": 28,
+        "description": "Screen dialogue dissolving to hard-edge opaque cutout — "
+                        "screen advancing blend giving way to normal occlusion",
+        "period_rationale": "Reinforces composite beat attractor (60 − 2×16 = 28); "
+                            "layering adds new coupling to test attractor strengthening",
+    },
+    "full_stack_resonance": {
+        "state_a": "atmospheric_veil",
+        "state_b": "parallax_cinematic",
+        "pattern": "sinusoidal",
+        "num_cycles": 2,
+        "steps_per_cycle": 40,
+        "period": 40,
+        "description": "Ghost atmospheric ascending to maximum cinematic depth stack — "
+                        "full traversal of the layering morphospace from veil to motion",
+        "period_rationale": "Engages dominant 16-domain catalog hub (903 occurrences); "
+                            "adds layering voice to the most powerful known resonance period",
+    },
+}
+
+# Visual vocabulary types for Phase 2.7 nearest-neighbor prompt generation
+# Coordinates represent the morphospace position of each perceptual archetype
+LAYERING_VISUAL_TYPES = {
+    "printmaker": {
+        "coords": {
+            "opacity_register": 0.40,
+            "blend_depth": 0.15,
+            "mask_porosity": 0.10,
+            "stack_density": 0.65,
+            "temporal_motion": 0.05,
+        },
+        "keywords": [
+            "lithographic overprint layers",
+            "multiply blend ink registration",
+            "hard-edge plate boundaries",
+            "subtractive color mixing",
+            "dense multi-plate composition",
+            "textural key plate linework",
+            "static registered impression",
+        ],
+    },
+    "photographic": {
+        "coords": {
+            "opacity_register": 0.55,
+            "blend_depth": 0.85,
+            "mask_porosity": 0.55,
+            "stack_density": 0.40,
+            "temporal_motion": 0.20,
+        },
+        "keywords": [
+            "screen blend double exposure",
+            "advancing luminous overlay",
+            "soft-feathered transparency",
+            "equal-weight perceptual dialogue",
+            "photographic ambiguity",
+            "luminosity blend advancing",
+            "oscillating figure-ground",
+        ],
+    },
+    "architectural": {
+        "coords": {
+            "opacity_register": 0.35,
+            "blend_depth": 0.50,
+            "mask_porosity": 0.40,
+            "stack_density": 0.30,
+            "temporal_motion": 0.05,
+        },
+        "keywords": [
+            "gradient-reveal program overlay",
+            "reference-opacity site context",
+            "sparse legible layer hierarchy",
+            "technical diagram precision",
+            "normal blend clear stacking",
+            "spatial analysis transparency",
+            "static informational register",
+        ],
+    },
+    "cinematic": {
+        "coords": {
+            "opacity_register": 0.75,
+            "blend_depth": 0.60,
+            "mask_porosity": 0.75,
+            "stack_density": 0.85,
+            "temporal_motion": 0.90,
+        },
+        "keywords": [
+            "multi-depth parallax layers",
+            "differential translation rates",
+            "dominant foreground subject",
+            "two-pass alpha channel isolation",
+            "depth-of-field blur cascade",
+            "kinetic parallax motion",
+            "five-layer cinematic depth",
+        ],
+    },
+    "collage": {
+        "coords": {
+            "opacity_register": 0.95,
+            "blend_depth": 0.50,
+            "mask_porosity": 0.05,
+            "stack_density": 0.55,
+            "temporal_motion": 0.10,
+        },
+        "keywords": [
+            "opaque cutout elements",
+            "hard-edge mask boundaries",
+            "bold flat compositional stacking",
+            "normal-blend occlusion hierarchy",
+            "physical collage simulation",
+            "decisive edge definition",
+            "paper-cut graphic weight",
+        ],
+    },
+    "atmospheric": {
+        "coords": {
+            "opacity_register": 0.10,
+            "blend_depth": 0.75,
+            "mask_porosity": 0.85,
+            "stack_density": 0.25,
+            "temporal_motion": 0.45,
+        },
+        "keywords": [
+            "ghost-opacity veil layering",
+            "screen blend atmospheric advance",
+            "maximum gradient feathering",
+            "subliminal context register",
+            "sparse depth atmosphere",
+            "soft luminous transparency",
+            "gentle drift parallax",
+        ],
+    },
+}
+
+
+def _generate_oscillation_layering(
+    num_steps: int, num_cycles: float, pattern: str
+) -> list:
+    """Generate oscillation values in [0, 1] for layering preset trajectories."""
+    result = []
+    for i in range(num_steps):
+        t = (2 * math.pi * num_cycles * i) / num_steps
+        if pattern == "sinusoidal":
+            val = 0.5 * (1 + math.sin(t))
+        elif pattern == "triangular":
+            t_norm = (num_cycles * i / num_steps) % 1.0
+            val = 2 * t_norm if t_norm < 0.5 else 2 * (1 - t_norm)
+        elif pattern == "square":
+            t_norm = (num_cycles * i / num_steps) % 1.0
+            val = 0.0 if t_norm < 0.5 else 1.0
+        else:
+            val = 0.5 * (1 + math.sin(t))
+        result.append(val)
+    return result
+
+
+def _generate_layering_preset_trajectory(preset_name: str) -> list:
+    """
+    Generate complete trajectory for a Phase 2.6 layering preset.
+    Returns list of state dicts (one per step) in 5D parameter space.
+    """
+    preset = LAYERING_RHYTHMIC_PRESETS[preset_name]
+    state_a = LAYERING_CANONICAL_STATES[preset["state_a"]]
+    state_b = LAYERING_CANONICAL_STATES[preset["state_b"]]
+
+    total_steps = preset["num_cycles"] * preset["steps_per_cycle"]
+    alphas = _generate_oscillation_layering(
+        total_steps, preset["num_cycles"], preset["pattern"]
+    )
+
+    trajectory = []
+    for alpha in alphas:
+        state = {
+            param: (1.0 - alpha) * state_a[param] + alpha * state_b[param]
+            for param in LAYERING_PARAMETER_NAMES
+        }
+        trajectory.append(state)
+    return trajectory
+
+
+def _euclidean_distance_layering(state: dict, coords: dict) -> float:
+    """Euclidean distance between a state and a visual type anchor point."""
+    return math.sqrt(
+        sum(
+            (state.get(p, 0.5) - coords[p]) ** 2
+            for p in LAYERING_PARAMETER_NAMES
+        )
+    )
+
+
+def _extract_layering_visual_vocabulary(state: dict, strength: float = 1.0) -> dict:
+    """
+    Extract visual vocabulary for a layering state via nearest-neighbor matching.
+
+    Finds the closest visual archetype in 5D morphospace and returns
+    keywords weighted by strength and proximity.
+
+    Args:
+        state: Dict mapping LAYERING_PARAMETER_NAMES → float values
+        strength: Blend weight [0.0, 1.0]
+
+    Returns:
+        Nearest visual type, distance, and selected keywords
+    """
+    min_dist = float("inf")
+    nearest_type = None
+
+    for type_name, type_data in LAYERING_VISUAL_TYPES.items():
+        dist = _euclidean_distance_layering(state, type_data["coords"])
+        if dist < min_dist:
+            min_dist = dist
+            nearest_type = type_name
+
+    type_data = LAYERING_VISUAL_TYPES[nearest_type]
+    num_keywords = max(2, round(strength * len(type_data["keywords"])))
+
+    return {
+        "nearest_type": nearest_type,
+        "distance": round(min_dist, 4),
+        "strength": strength,
+        "keywords": type_data["keywords"][:num_keywords],
+        "all_types_distances": {
+            name: round(_euclidean_distance_layering(state, data["coords"]), 4)
+            for name, data in LAYERING_VISUAL_TYPES.items()
+        },
+    }
+
+
+# ============================================================================
+# PHASE 2.6 TOOLS
+# ============================================================================
+
+@mcp.tool()
+def get_layering_canonical_states() -> dict:
+    """
+    List all canonical layering states with their 5D morphospace coordinates.
+
+    LAYER 1 TAXONOMY — 0 tokens
+
+    Returns the six anchoring states spanning the full compositional spectrum
+    of layering visual vocabulary, from ghost-opacity atmospheric veils to
+    full-depth cinematic parallax.
+
+    Morphospace dimensions:
+      opacity_register  — 0.0=ghost (5–15%) ↔ 1.0=opaque (90–100%)
+      blend_depth       — 0.0=multiply/recessive ↔ 1.0=screen/advancing
+      mask_porosity     — 0.0=hard mathematical edge ↔ 1.0=maximum gradient feather
+      stack_density     — 0.0=sparse 2-layer ↔ 1.0=dense 5+ depth layer
+      temporal_motion   — 0.0=static registered ↔ 1.0=maximum parallax differential
+    """
+    return {
+        "parameter_names": LAYERING_PARAMETER_NAMES,
+        "parameter_semantics": {
+            "opacity_register": (
+                "0.0=ghost/subliminal (5–15%), 0.5=dialogue/ambiguous (50–60%), "
+                "1.0=opaque/solid (90–100%)"
+            ),
+            "blend_depth": (
+                "0.0=multiply (recedes, darkens, absorbs light), "
+                "0.5=normal (clear occlusion), "
+                "1.0=screen (advances, lightens, emits)"
+            ),
+            "mask_porosity": (
+                "0.0=hard edge (geometric precision), "
+                "0.5=soft feather (photographic integration), "
+                "1.0=gradient reveal (spatial progression)"
+            ),
+            "stack_density": (
+                "0.0=sparse (2 layers, clear hierarchy), "
+                "1.0=dense (5+ layers, parallax depth field)"
+            ),
+            "temporal_motion": (
+                "0.0=static (print/diagram), "
+                "0.5=gentle drift, "
+                "1.0=full parallax differential (cinematic depth)"
+            ),
+        },
+        "canonical_states": LAYERING_CANONICAL_STATES,
+        "state_descriptions": {
+            "monochrome_print": (
+                "Printmaker registration: multiply blend, hard plate edges, "
+                "dense multi-plate stack, static"
+            ),
+            "double_exposure": (
+                "Photographic dialogue: screen advancing, soft feather, "
+                "equal-weight 50% opacity, slight drift"
+            ),
+            "architectural_diagram": (
+                "Precise overlay: normal blend, gradient reveal, "
+                "reference opacity, sparse hierarchy, static"
+            ),
+            "parallax_cinematic": (
+                "Full-depth motion: mixed modes, two-pass alpha edges, "
+                "dominant opacity, five depth layers, high parallax"
+            ),
+            "collage_flat": (
+                "Bold cutouts: normal blend, hard edge, opaque elements, "
+                "medium density, mostly static"
+            ),
+            "atmospheric_veil": (
+                "Ghost layering: screen/overlay advancing, maximum feather, "
+                "ghost register, sparse, gentle drift"
+            ),
+        },
+    }
+
+
+@mcp.tool()
+def get_layering_rhythmic_presets() -> dict:
+    """
+    List all Phase 2.6 rhythmic presets with periods and transition descriptions.
+
+    LAYER 1 TAXONOMY — 0 tokens
+
+    Returns five canonical oscillation presets with strategically chosen periods
+    designed for cross-domain resonance in multi-domain attractor composition:
+
+      opacity_drift          — period 11 (gap-filler 10–12, layering signature)
+      register_shift         — period 23 (gap-filler 22–24, between fractal and microscopy)
+      depth_pulse            — period 20 (4-domain shared: microscopy+catastrophe+diatom)
+      blend_oscillation      — period 28 (reinforces composite beat attractor 60−2×16)
+      full_stack_resonance   — period 40 (engages dominant 16-domain catalog hub)
+    """
+    presets_out = {}
+    for name, preset in LAYERING_RHYTHMIC_PRESETS.items():
+        presets_out[name] = {
+            "period": preset["period"],
+            "pattern": preset["pattern"],
+            "state_a": preset["state_a"],
+            "state_b": preset["state_b"],
+            "num_cycles": preset["num_cycles"],
+            "steps_per_cycle": preset["steps_per_cycle"],
+            "total_steps": preset["num_cycles"] * preset["steps_per_cycle"],
+            "description": preset["description"],
+            "period_rationale": preset["period_rationale"],
+        }
+
+    return {
+        "presets": presets_out,
+        "period_landscape": {
+            "layering_periods": [11, 20, 23, 28, 40],
+            "existing_domain_periods": {
+                "microscopy": [10, 16, 20, 24, 30],
+                "nuclear": [15, 18],
+                "catastrophe": [15, 18, 20, 22, 25],
+                "diatom": [12, 15, 18, 20, 30],
+                "heraldic": [12, 16, 22, 25, 30],
+                "fractal": [13, 17, 22, 26, 32],
+            },
+            "gaps_filled_by_layering": [
+                "Period 11: gap between microscopy(10) and diatom/heraldic(12)",
+                "Period 23: gap between catastrophe/heraldic/fractal(22) and microscopy(24)",
+            ],
+            "cross_domain_resonances": [
+                "Period 20: layering + microscopy + catastrophe + diatom = 4-domain LCM sync",
+                "Period 28: layering reinforces known composite beat (60 − 2×16)",
+                "Period 40: layering joins dominant 16-domain catalog hub",
+            ],
+            "predictions": {
+                "period_11": "Novel gap-filler; expects ~5–8% basin in 7-domain system",
+                "period_23": "Novel gap-filler; expects ~3–5% basin",
+                "period_20": "Strong LCM sync; may strengthen existing 4-domain attractor",
+                "period_28": "Composite beat reinforcement; may increase 8.4%→? basin",
+                "period_40": "Hub engagement; will test whether domain presence strengthens "
+                             "or dilutes the catalog-dominant period",
+            },
+        },
+    }
+
+
+@mcp.tool()
+def apply_layering_preset(
+    preset_name: Literal[
+        "opacity_drift",
+        "register_shift",
+        "depth_pulse",
+        "blend_oscillation",
+        "full_stack_resonance",
+    ],
+    num_keyframes: int = 8,
+) -> dict:
+    """
+    Apply a Phase 2.6 layering preset and return sampled keyframe states.
+
+    LAYER 2 DETERMINISTIC — 0 tokens
+
+    Generates the complete oscillation trajectory for the requested preset,
+    then samples evenly-spaced keyframes. Each keyframe state can be passed
+    directly to generate_layering_attractor_prompt() or used to inform
+    per-frame layer stack parameter selection.
+
+    Each keyframe includes a ``layer_stack_hint`` translating the 5D
+    morphospace position back into concrete layering vocabulary — the
+    opacity range, dominant blend mode, and recommended mask treatment at
+    that point in the oscillation.
+
+    Args:
+        preset_name: One of the five canonical presets
+        num_keyframes: Number of keyframe states to return (2–32)
+
+    Returns:
+        Preset metadata, trajectory info, and sampled keyframe states
+    """
+    num_keyframes = max(2, min(32, num_keyframes))
+
+    preset = LAYERING_RHYTHMIC_PRESETS[preset_name]
+    trajectory = _generate_layering_preset_trajectory(preset_name)
+    total_steps = len(trajectory)
+
+    indices = [
+        round(i * (total_steps - 1) / (num_keyframes - 1))
+        for i in range(num_keyframes)
+    ]
+
+    keyframes = []
+    for idx, step_idx in enumerate(indices):
+        state = trajectory[step_idx]
+
+        # Translate morphospace values back to concrete layering vocabulary
+        op = state["opacity_register"]
+        if op < 0.18:
+            opacity_label = "ghost (5–15%)"
+        elif op < 0.45:
+            opacity_label = "reference (25–40%)"
+        elif op < 0.65:
+            opacity_label = "dialogue (50–60%)"
+        elif op < 0.88:
+            opacity_label = "dominant (70–85%)"
+        else:
+            opacity_label = "opaque (90–100%)"
+
+        bd = state["blend_depth"]
+        if bd < 0.30:
+            blend_label = "multiply (recessive)"
+        elif bd < 0.60:
+            blend_label = "normal / overlay"
+        else:
+            blend_label = "screen (advancing)"
+
+        mp = state["mask_porosity"]
+        if mp < 0.20:
+            mask_label = "hard_edge"
+        elif mp < 0.55:
+            mask_label = "soft_feather"
+        else:
+            mask_label = "gradient_reveal"
+
+        tm = state["temporal_motion"]
+        motion_label = (
+            "static" if tm < 0.15
+            else "gentle drift" if tm < 0.45
+            else "moderate parallax" if tm < 0.70
+            else "high parallax"
+        )
+
+        keyframes.append(
+            {
+                "keyframe_index": idx,
+                "trajectory_step": step_idx,
+                "phase_fraction": round(step_idx / (total_steps - 1), 3),
+                "parameters": {k: round(v, 4) for k, v in state.items()},
+                "layer_stack_hint": {
+                    "opacity_label": opacity_label,
+                    "blend_label": blend_label,
+                    "mask_label": mask_label,
+                    "motion_label": motion_label,
+                    "recommended_depth_layers": max(
+                        2, round(state["stack_density"] * 5)
+                    ),
+                },
+            }
+        )
+
+    return {
+        "preset_name": preset_name,
+        "period": preset["period"],
+        "pattern": preset["pattern"],
+        "state_a": preset["state_a"],
+        "state_b": preset["state_b"],
+        "total_trajectory_steps": total_steps,
+        "description": preset["description"],
+        "period_rationale": preset["period_rationale"],
+        "num_keyframes": num_keyframes,
+        "keyframes": keyframes,
+        "usage_note": (
+            "Pass keyframe['parameters'] to generate_layering_attractor_prompt(). "
+            "Use keyframe['layer_stack_hint'] to configure build_layer_stack() "
+            "with opacity, blend mode, and mask settings matching this "
+            "morphospace position."
+        ),
+    }
+
+
+# ============================================================================
+# PHASE 2.7 — ATTRACTOR VISUALIZATION PROMPT GENERATION
+# ============================================================================
+
+@mcp.tool()
+def generate_layering_attractor_prompt(
+    state: Optional[Dict[str, float]] = None,
+    preset_name: Optional[Literal[
+        "opacity_drift",
+        "register_shift",
+        "depth_pulse",
+        "blend_oscillation",
+        "full_stack_resonance",
+    ]] = None,
+    preset_keyframe: int = 0,
+    mode: Literal["composite", "split_view", "sequence"] = "composite",
+    strength: float = 1.0,
+) -> dict:
+    """
+    Generate image-generation prompt from a layering attractor state.
+
+    LAYER 3 SYNTHESIS — uses visual vocabulary nearest-neighbor extraction
+
+    Translates a 5D layering morphospace position into concrete visual
+    descriptors suitable for ComfyUI, Stable Diffusion, or DALL-E.
+    Prompts describe the compositional *feel* — transparency register,
+    blend character, edge treatment, motion quality — rather than content,
+    making them universal across subject matter.
+
+    Accepts either:
+      - A direct state dict (from apply_layering_preset keyframe)
+      - A preset name + keyframe index to auto-sample
+
+    Args:
+        state: Dict with LAYERING_PARAMETER_NAMES values (overrides preset sampling)
+        preset_name: Preset to sample from (if state not provided)
+        preset_keyframe: Which keyframe to use when sampling (0-indexed)
+        mode: "composite" = single blended prompt,
+              "split_view" = separate prompts per compositional aspect,
+              "sequence" = three-keyframe oscillation progression
+        strength: Vocabulary blend weight [0.0–1.0]
+
+    Returns:
+        Generated prompt(s) with vocabulary analysis and composition guidance
+    """
+    # Resolve state
+    if state is None:
+        if preset_name is None:
+            preset_name = "depth_pulse"
+        kf_data = apply_layering_preset(
+            preset_name, num_keyframes=max(8, preset_keyframe + 1)
+        )
+        kf_idx = min(preset_keyframe, len(kf_data["keyframes"]) - 1)
+        state = kf_data["keyframes"][kf_idx]["parameters"]
+        source_info = f"preset '{preset_name}' keyframe {kf_idx}"
+    else:
+        source_info = "provided state"
+
+    vocab = _extract_layering_visual_vocabulary(state, strength=strength)
+    nearest_type = vocab["nearest_type"]
+    keywords = vocab["keywords"]
+
+    # Translate opacity register to concrete range string
+    op = state.get("opacity_register", 0.5)
+    opacity_str = (
+        "ghost opacity (5–15%)" if op < 0.18
+        else "reference opacity (25–40%)" if op < 0.45
+        else "dialogue opacity (50–60%)" if op < 0.65
+        else "dominant opacity (70–85%)" if op < 0.88
+        else "opaque (90–100%)"
+    )
+
+    # Translate blend depth
+    bd = state.get("blend_depth", 0.5)
+    blend_str = (
+        "multiply blend receding into substrate" if bd < 0.30
+        else "normal blend clear occlusion hierarchy" if bd < 0.60
+        else "screen blend advancing toward viewer"
+    )
+
+    # Translate temporal motion
+    tm = state.get("temporal_motion", 0.5)
+    motion_str = (
+        "static registered composition" if tm < 0.15
+        else "gentle atmospheric drift" if tm < 0.45
+        else "moderate parallax depth" if tm < 0.70
+        else "high-differential parallax motion"
+    )
+
+    # Translate mask porosity
+    mp = state.get("mask_porosity", 0.5)
+    mask_str = (
+        "hard mathematical edge precision" if mp < 0.20
+        else "soft-feathered photographic integration" if mp < 0.55
+        else "gradient reveal spatial progression"
+    )
+
+    if mode == "composite":
+        keyword_str = ", ".join(keywords)
+        prompt = (
+            f"{keyword_str}, {opacity_str}, {blend_str}, "
+            f"{mask_str}, {motion_str}, "
+            f"layered transparency composition, visual vocabulary depth"
+        )
+        result = {
+            "mode": "composite",
+            "source": source_info,
+            "prompt": prompt,
+            "vocabulary_analysis": {
+                "nearest_type": nearest_type,
+                "distance": vocab["distance"],
+                "keywords_used": keywords,
+                "opacity_label": opacity_str,
+                "blend_label": blend_str,
+                "mask_label": mask_str,
+                "motion_label": motion_str,
+            },
+        }
+
+    elif mode == "split_view":
+        # Separate prompts per compositional dimension
+        structure_prompt = (
+            f"{', '.join(keywords[:3])}, {mask_str}, "
+            f"layered compositional structure"
+        )
+        transparency_prompt = (
+            f"{', '.join(keywords[3:5])}, {opacity_str}, {blend_str}"
+        )
+        motion_prompt = (
+            f"{motion_str}, depth-graded layer separation, "
+            f"stack density {round(state.get('stack_density', 0.5), 2):.0%}"
+        )
+        result = {
+            "mode": "split_view",
+            "source": source_info,
+            "prompts": {
+                "structure_and_edges": structure_prompt,
+                "transparency_and_blend": transparency_prompt,
+                "motion_and_depth": motion_prompt,
+            },
+            "combined_prompt": f"{structure_prompt}, {transparency_prompt}, {motion_prompt}",
+            "vocabulary_analysis": {
+                "nearest_type": nearest_type,
+                "distance": vocab["distance"],
+                "all_distances": vocab["all_types_distances"],
+            },
+        }
+
+    elif mode == "sequence":
+        if preset_name is None:
+            preset_name = "depth_pulse"
+        traj = apply_layering_preset(preset_name, num_keyframes=3)
+        sequence_prompts = []
+        for kf in traj["keyframes"]:
+            kf_state = kf["parameters"]
+            kf_vocab = _extract_layering_visual_vocabulary(kf_state, strength=strength)
+            kf_keywords = ", ".join(kf_vocab["keywords"][:4])
+            hint = kf["layer_stack_hint"]
+            kf_prompt = (
+                f"{kf_keywords}, {hint['opacity_label']}, "
+                f"{hint['blend_label']}, {hint['motion_label']}"
+            )
+            sequence_prompts.append(
+                {
+                    "keyframe": kf["keyframe_index"],
+                    "phase": kf["phase_fraction"],
+                    "nearest_type": kf_vocab["nearest_type"],
+                    "prompt": kf_prompt,
+                }
+            )
+        result = {
+            "mode": "sequence",
+            "preset": preset_name,
+            "period": LAYERING_RHYTHMIC_PRESETS[preset_name]["period"],
+            "sequence_prompts": sequence_prompts,
+            "transition_description": LAYERING_RHYTHMIC_PRESETS[preset_name][
+                "description"
+            ],
+        }
+
+    else:
+        result = {"error": f"Unknown mode: {mode}"}
+
+    return result
+
+
+@mcp.tool()
+def get_layering_domain_registry_config() -> dict:
+    """
+    Export layering domain configuration for Tier 4D multi-domain composition.
+
+    LAYER 1 TAXONOMY — 0 tokens
+
+    Returns the complete domain specification required by domain_registry.py,
+    enabling layering visual vocabulary to participate in emergent attractor
+    discovery alongside microscopy, nuclear, catastrophe, diatom, heraldic,
+    and fractal domains.
+
+    Period design summary:
+      11 — gap-filler 10–12 (unique layering signature)
+      20 — 4-domain shared LCM with microscopy + catastrophe + diatom
+      23 — gap-filler 22–24 (unique, fills narrow gap in crowded region)
+      28 — reinforces composite beat attractor (60 − 2×16)
+      40 — engages dominant 16-domain catalog hub (903 occurrences)
+    """
+    presets_config = {}
+    for name, preset in LAYERING_RHYTHMIC_PRESETS.items():
+        presets_config[name] = {
+            "period": preset["period"],
+            "pattern": preset["pattern"],
+            "state_a_id": preset["state_a"],
+            "state_b_id": preset["state_b"],
+            "state_a_coords": LAYERING_CANONICAL_STATES[preset["state_a"]],
+            "state_b_coords": LAYERING_CANONICAL_STATES[preset["state_b"]],
+            "description": preset["description"],
+            "period_rationale": preset["period_rationale"],
+        }
+
+    return {
+        "domain_id": "layering",
+        "display_name": "Layering Visual Vocabulary",
+        "description": (
+            "Compositional layer stack parameter space — opacity semantics, "
+            "blend mode depth effects, mask edge treatment, stack density, "
+            "and parallax temporal motion from ghost veil to cinematic depth"
+        ),
+        "mcp_server": "layering-visual-vocabulary-mcp",
+        "parameter_names": LAYERING_PARAMETER_NAMES,
+        "parameter_count": len(LAYERING_PARAMETER_NAMES),
+        "canonical_states": LAYERING_CANONICAL_STATES,
+        "canonical_state_count": len(LAYERING_CANONICAL_STATES),
+        "presets": presets_config,
+        "periods": [p["period"] for p in LAYERING_RHYTHMIC_PRESETS.values()],
+        "visual_types": {
+            name: {
+                "coords": data["coords"],
+                "keyword_count": len(data["keywords"]),
+                "sample_keywords": data["keywords"][:3],
+            }
+            for name, data in LAYERING_VISUAL_TYPES.items()
+        },
+        "period_landscape_analysis": {
+            "gaps_filled": [11, 23],
+            "shared_periods": [20],
+            "attractor_reinforcements": [28],
+            "hub_engagements": [40],
+            "expected_interactions": {
+                "new_gap_fillers": "Periods 11 and 23 (layering-unique)",
+                "four_domain_sync": "Period 20 with microscopy+catastrophe+diatom",
+                "composite_beat_test": "Period 28 — will domain presence strengthen 8.4% attractor?",
+                "hub_resonance": "Period 40 — joins the most powerful known emergent period",
+            },
+        },
+        "composition_compatibility": {
+            "high": ["microscopy", "fractal", "diatom"],
+            "moderate": ["catastrophe", "heraldic"],
+            "note": (
+                "Microscopy shares temporal oscillation character; "
+                "fractal shares complexity-hierarchy dimension; "
+                "diatom shares surface-density parameter. "
+                "Nuclear aesthetics may suppress emergence (known nuclear effect)."
+            ),
+        },
+        "registration_snippet": """
+# In domain_registry.py initialize_registry():
+from layering_domain import register_layering_domain
+register_layering_domain()
+
+# Or pass get_layering_domain_registry_config() result directly:
+# config = layering_mcp.get_layering_domain_registry_config()
+# DOMAIN_REGISTRY['layering'] = DomainConfig(**config)
+        """.strip(),
+    }
+
+
+@mcp.tool()
+def get_server_info() -> dict:
+    """
+    Get complete server information including Phase 2.6 and 2.7 capabilities.
+
+    Returns architecture overview, all available tools, and integration status.
+    """
+    return {
+        "server": "layering-visual-vocabulary-mcp",
+        "version": "2.0.0",
+        "architecture": (
+            "Layering visual vocabulary + two-pass alpha + AE parallax export "
+            "+ Phase 2.6 rhythmic presets + Phase 2.7 attractor visualization"
+        ),
+        "layers": {
+            "layer_1_taxonomy": {
+                "description": "Pure categorical retrieval (0 tokens)",
+                "tools": [
+                    "translate_domain_term",
+                    "get_compositional_pattern",
+                    "get_parallax_depth_mapping",
+                    "get_transition_patterns",
+                    "get_layering_canonical_states",
+                    "get_layering_rhythmic_presets",
+                    "get_layering_domain_registry_config",
+                ],
+            },
+            "layer_2_computation": {
+                "description": "Deterministic computation (0 tokens)",
+                "tools": [
+                    "build_layer_stack",
+                    "calculate_opacity_semantic",
+                    "validate_layer_stack",
+                    "compute_layer_transitions",
+                    "apply_layering_preset",
+                ],
+            },
+            "layer_3_synthesis": {
+                "description": "Synthesis preparation (Claude token cost)",
+                "tools": [
+                    "generate_comfyui_workflow",
+                    "export_ae_project",
+                    "get_two_pass_alpha_guidance",
+                    "get_intentionality_explanation",
+                    "generate_layering_attractor_prompt",
+                ],
+            },
+        },
+        "phase_2_6": {
+            "status": "complete",
+            "canonical_states": list(LAYERING_CANONICAL_STATES.keys()),
+            "presets": {
+                name: {
+                    "period": p["period"],
+                    "pattern": p["pattern"],
+                    "description": p["description"],
+                }
+                for name, p in LAYERING_RHYTHMIC_PRESETS.items()
+            },
+            "periods": [11, 20, 23, 28, 40],
+            "period_design": (
+                "Gap-filling (11, 23) + 4-domain LCM sync (20) + "
+                "composite beat reinforcement (28) + 16-domain hub engagement (40)"
+            ),
+        },
+        "phase_2_7": {
+            "status": "complete",
+            "visual_types": list(LAYERING_VISUAL_TYPES.keys()),
+            "prompt_modes": ["composite", "split_view", "sequence"],
+            "target_generators": ["ComfyUI", "Stable Diffusion", "DALL-E"],
+            "vocabulary_method": "Euclidean nearest-neighbor in 5D morphospace",
+        },
+        "existing_capabilities": {
+            "two_pass_alpha": True,
+            "ae_extendscript_export": True,
+            "orbit_driven_transitions": True,
+            "parallax_depth_animation": True,
+            "comfyui_workflow_generation": True,
+        },
+        "tier_4d_ready": True,
+        "tier_4d_note": (
+            "Call get_layering_domain_registry_config() for complete Tier 4D "
+            "registration spec. Layering periods [11, 20, 23, 28, 40] selected "
+            "for maximum interaction with existing attractor landscape — "
+            "two new gap-fillers, one LCM sync reinforcement, one composite "
+            "beat test, one dominant hub engagement."
+        ),
+    }
+
+
+# ============================================================================
 # RUN SERVER
 # ============================================================================
 
